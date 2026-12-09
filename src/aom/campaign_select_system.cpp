@@ -155,7 +155,7 @@ void CampaignSelectSystem::rebuild_ui() {
     ui_->add_background_quad({0.0f, 0.0f}, {vw, 54.0f * sy}, INVALID_TEXTURE, 0xEE141E28);
     ui_->add_background_quad({0.0f, 54.0f * sy}, {vw, 2.0f * sy}, INVALID_TEXTURE, 0xFFFFD000);
 
-    ui_->add_label("CAMPANHA: A QUEDA DO TRIDENTE", {28.0f * sx, 15.0f * sy}, 22.0f * sy, 0xFFFFD000);
+    ui_->add_label("CAMPAÑA: LA CAÍDA DEL TRIDENTE", {28.0f * sx, 15.0f * sy}, 22.0f * sy, 0xFFFFD000);
 
     // ── Dimensões do Layout em Duas Colunas ──
     const float margin_x = 26.0f * sx;
@@ -280,7 +280,7 @@ void CampaignSelectSystem::rebuild_ui() {
         std::string scn_num_title = "CENARIO " + std::to_string(selected_index_ + 1) + ": " + title;
         ui_->add_label(scn_num_title, {col_right_x + 18.0f * sx, content_y + 14.0f * sy}, 19.0f * sy, 0xFFFFD000);
 
-        std::string subtitle = sel_entry.expansion ? "The Titans Expansion • " : "Campanha: A Queda do Tridente • ";
+        std::string subtitle = sel_entry.expansion ? "Expansión Los Titanes • " : "Campaña: La caída del Tridente • ";
         subtitle += scn->filename;
         ui_->add_label(subtitle, {col_right_x + 18.0f * sx, content_y + 38.0f * sy}, 12.0f * sy, 0xFFAAAAAA);
 
@@ -312,7 +312,7 @@ void CampaignSelectSystem::rebuild_ui() {
 
         // Seletor de Dificuldade
         const float diff_y = brief_y + 54.0f * sy;
-        ui_->add_label("DIFICULDADE:", {col_right_x + 18.0f * sx, diff_y}, 13.0f * sy, 0xFFFFD000);
+        ui_->add_label("DIFICULTAD:", {col_right_x + 18.0f * sx, diff_y}, 13.0f * sy, 0xFFFFD000);
 
         static const char* kDiffNames[] = {"Easy", "Moderate", "Hard", "Titan"};
         const float diff_btn_w = (col_right_w - 36.0f * sx - 3.0f * 6.0f * sx) / 4.0f;
@@ -357,7 +357,7 @@ void CampaignSelectSystem::rebuild_ui() {
         uint32_t start_bg = is_locked ? 0xFF2A2A2A : 0xFF5E4210;
         uint32_t start_hover = is_locked ? 0xFF3A3A3A : 0xFF8A6218;
         uint32_t start_text = is_locked ? 0xFF888888 : 0xFFFFFFFF;
-        std::string start_label = is_locked ? "BLOQUEADO" : "INICIAR MISSAO";
+        std::string start_label = is_locked ? "BLOQUEADO" : "INICIAR MISIÓN";
         uint32_t border_col = is_locked ? 0xFF555555 : 0xFFFFD000;
 
         ui_->add_background_quad({start_x - 2.0f * sx, start_y - 2.0f * sy},
@@ -382,7 +382,7 @@ void CampaignSelectSystem::rebuild_ui() {
     const float back_w = 180.0f * sx;
     const float back_h = 36.0f * sy;
     const float back_y = vh - 48.0f * sy;
-    ui_->add_button({margin_x, back_y}, {back_w, back_h}, "< VOLTAR",
+    ui_->add_button({margin_x, back_y}, {back_w, back_h}, "< VOLVER",
                     [this]() {
                         if (provider_) provider_->return_to_main_menu();
                     }, 0xFF222830, 0xFF3A4452);
