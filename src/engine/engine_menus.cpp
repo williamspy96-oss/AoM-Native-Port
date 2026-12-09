@@ -1938,53 +1938,8 @@ void Engine::create_menu_screen(
 }
 
 void Engine::create_main_menu_from_xmb() {
-    clear_ui();
-
-    const float vw = static_cast<float>(config_.window_width);
-    const float vh = static_cast<float>(config_.window_height);
-
-    // ── Tenta uimain.xmb primeiro ──
-    if (load_ui_layout("uimain.xmb")) {
-        size_t created = show_ui_layout("uimain.xmb");
-        if (created > 0) {
-            LOGI("create_main_menu_from_xmb: uimain.xmb aplicado com %zu elementos", created);
-            if (!archives_loaded_) {
-                ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
-                    {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-                ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
-                    {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
-            }
-            if (show_fps_) {
-                fps_label_ = ui_->add_label("FPS: 60",
-                    {vw - 90.0f, vh - 24.0f}, 14.0f, 0x88FFFFFF);
-            }
-            return;
-        }
-    }
-
-    LOGW("create_main_menu_from_xmb: falha ao carregar uimain.xmb, tentando uipregamenew.xmb");
-
-    // ── Fallback: uipregamenew.xmb ──
-    if (load_ui_layout("uipregamenew.xmb")) {
-        size_t created = show_ui_layout("uipregamenew.xmb");
-        if (created > 0) {
-            LOGI("create_main_menu_from_xmb: uipregamenew.xmb aplicado com %zu elementos", created);
-            ui_->add_label("PRUEBA DE FUENTE", {100.0f, 100.0f}, 32.0f, 0xFFFF0000);
-            if (!archives_loaded_) {
-                ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
-                    {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-                ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
-                    {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
-            }
-            if (show_fps_) {
-                fps_label_ = ui_->add_label("FPS: 60",
-                    {vw - 90.0f, vh - 24.0f}, 14.0f, 0x88FFFFFF);
-            }
-            return;
-        }
-    }
-
-    // ── Fallback procedural (hard-coded) ──
+    // La interfaz principal nativa sustituye al XMB sin traducir y conserva
+    // el escenario 3D original como fondo. Los submenús siguen usando sus XMB.
     create_main_menu_fallback();
 }
 
@@ -1993,65 +1948,109 @@ void Engine::create_main_menu_fallback() {
 
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-
     const float sx = vw / 1024.0f;
     const float sy = vh / 768.0f;
 
-    const float btn_w = 190.0f * sx;
-    const float btn_h = 36.0f * sy;
-    const float btn_x = (417.0f - 8.0f) * sx;
+    // Panel de piedra oscura con doble filete dorado, inspirado en la
+    // arquitectura monumental del juego. Se dibuja antes de los controles.
+    const float px = vw * 0.055f;
+    const float py = vh * 0.075f;
+    const float pw = vw * 0.355f;
+    const float ph = vh * 0.85f;
 
-    // Ordem exata dos 7 botões do menu The Titans
+    auto add_panel = [this](float x, float y, float w, float h, uint32_t color) {
+        auto* p = ui_->add_button({x, y}, {w, h}, "", []() {}, color, color);
+        if (p) {
+            p->normal_tex = INVALID_TEXTURE;
+            p->pressed_tex = INVALID_TEXTURE;
+            p->rollover_tex = INVALID_TEXTURE;
+            p->glow_tex = INVALID_TEXTURE;
+            p->current_color = color;
+        }
+    };
+
+    add_panel(px, py, pw, ph, 0xE60B0906);
+    // Marco exterior e interior.
+    const float gold = std::max(2.0f, 2.0f * sx);
+    const float inset = 7.0f * sx;
+    add_panel(px, py, pw, gold, 0xFFE0B34C);
+    add_panel(px, py + ph - gold, pw, gold, 0xFFE0B34C);
+    add_panel(px, py, gold, ph, 0xFFE0B34C);
+    add_panel(px + pw - gold, py, gold, ph, 0xFFE0B34C);
+    add_panel(px + inset, py + inset, pw - inset * 2.0f, gold * 0.55f, 0xFF80602B);
+    add_panel(px + inset, py + ph - inset - gold * 0.55f,
+              pw - inset * 2.0f, gold * 0.55f, 0xFF80602B);
+
+    // Cabecera y jerarquía visual.
+    ui_->add_label("AGE OF MYTHOLOGY",
+                   {px + pw * 0.09f, py + ph * 0.085f},
+                   27.0f * sy, 0xFFFFD36A);
+    ui_->add_label("EDICION NATIVA  /  ANDROID",
+                   {px + pw * 0.10f, py + ph * 0.145f},
+                   11.0f * sy, 0xFFD6C39A);
+    add_panel(px + pw * 0.09f, py + ph * 0.205f,
+              pw * 0.82f, std::max(1.5f, sy * 2.0f), 0xFF9B7536);
+    ui_->add_label("ELIGE TU DESTINO",
+                   {px + pw * 0.10f, py + ph * 0.235f},
+                   12.0f * sy, 0xFFBFA36D);
+
     struct TitansBtn {
-        float y;
-        const char* label_key;
-        const char* fallback_label;
+        const char* label;
         std::function<void()> action;
     };
-
     const TitansBtn btns[] = {
-        { 325.0f, "MENU_LEARN_TO_PLAY", "APRENDER A JUGAR", [this]() { start_game(); }    },
-        { 365.0f, "MENU_CAMPAIGN", "CAMPAÑA", [this]() { create_campaign_menu(); } },
-        { 405.0f, "MENU_SINGLE_PLAYER", "UN JUGADOR", [this]() { create_single_player_setup_menu(); } },
-        { 445.0f, "MENU_MULTIPLAYER", "MULTIJUGADOR", [this]() { open_multiplayer(); } },
-        { 485.0f, "MENU_OPTIONS", "OPCIONES", [this]() { open_options(); } },
-        { 525.0f, "MENU_MORE", "MÁS", [this]() { open_credits(); } },
-        { 573.0f, "MENU_EXIT", "SALIR", [this]() { quit_app(); }     },
+        {"APRENDER A JUGAR", [this]() { start_game(); }},
+        {"CAMPAÑA", [this]() { create_campaign_menu(); }},
+        {"UN JUGADOR", [this]() { create_single_player_setup_menu(); }},
+        {"MULTIJUGADOR", [this]() { open_multiplayer(); }},
+        {"OPCIONES", [this]() { open_options(); }},
+        {"MAS", [this]() { open_credits(); }},
+        {"SALIR", [this]() { quit_app(); }}
     };
 
-    size_t btns_created = 0;
-    for (const auto& b : btns) {
-        std::string label = tr(b.label_key);
-        if (label == b.label_key && b.fallback_label) label = b.fallback_label;
+    const float btn_x = px + pw * 0.10f;
+    const float btn_w = pw * 0.80f;
+    const float btn_h = std::min(vh * 0.064f, 48.0f * sy);
+    const float gap = vh * 0.018f;
+    float y = py + ph * 0.315f;
 
+    for (size_t i = 0; i < sizeof(btns) / sizeof(btns[0]); ++i) {
         auto* btn = ui_->add_button(
-            {btn_x, (b.y - 2.0f) * sy},
-            {btn_w, btn_h},
-            label,
-            b.action,
-            0x88203010,
-            0x55FFD700
-        );
+            {btn_x, y}, {btn_w, btn_h}, btns[i].label, btns[i].action,
+            0xD52A1B0D, 0xFF8E642A);
         if (btn) {
-            btn->normal_tex = button_main_tex_;
-            btn->pressed_tex = button_clicked_tex_;
-            btn->text_color = 0xFFFFFFFF;
-            btn->text_size = 20.0f * sy;
-            btns_created++;
+            btn->normal_tex = INVALID_TEXTURE;
+            btn->pressed_tex = INVALID_TEXTURE;
+            btn->rollover_tex = INVALID_TEXTURE;
+            btn->glow_tex = INVALID_TEXTURE;
+            btn->normal_color = 0xD52A1B0D;
+            btn->pressed_color = 0xFF8E642A;
+            btn->current_color = btn->normal_color;
+            btn->text_color = 0xFFFFD77A;
+            btn->text_size = 16.0f * sy;
         }
+        y += btn_h + gap;
     }
-    LOGI("[DIAG] create_main_menu fallback: %zu/%zu botões criados", btns_created, sizeof(btns)/sizeof(btns[0]));
 
+    // Estado de recursos en la parte inferior del panel.
+    const float status_y = py + ph * 0.91f;
     if (!archives_loaded_) {
-        ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
-            {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-        ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
-            {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
+        ui_->add_label("FALTAN LOS DATOS DEL JUEGO",
+                       {px + pw * 0.10f, status_y},
+                       11.0f * sy, 0xFFFF7770);
+        ui_->add_label("OPCIONES  >  IMPORTAR DATOS DEL JUEGO",
+                       {px + pw * 0.10f, status_y + 17.0f * sy},
+                       9.0f * sy, 0xFFE5C477);
+    } else {
+        ui_->add_label("RECURSOS DEL JUEGO CARGADOS",
+                       {px + pw * 0.10f, status_y},
+                       10.0f * sy, 0xFF9CCB83);
     }
 
     if (show_fps_) {
         fps_label_ = ui_->add_label("FPS: 60",
-            {vw - 90.0f, vh - 24.0f}, 14.0f, 0x88FFFFFF);
+            {vw - 90.0f * sx, vh - 24.0f * sy},
+            14.0f * sy, 0x88FFFFFF);
     }
 }
 
