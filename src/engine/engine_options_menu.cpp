@@ -24,9 +24,9 @@ void Engine::create_options_menu() {
     static const TabDef kOptionsTabs[] = {
         {"AUDIO", EngineState::UI_OPTIONS_AUDIO},
         {"VIDEO", EngineState::UI_OPTIONS_VIDEO},
-        {"GAMEPLAY", EngineState::UI_OPTIONS_GAMEPLAY},
-        {"NETWORK", EngineState::UI_OPTIONS_NETWORK},
-        {"CONTROLS", EngineState::UI_OPTIONS_CONTROLS},
+        {"JUGABILIDAD", EngineState::UI_OPTIONS_GAMEPLAY},
+        {"RED", EngineState::UI_OPTIONS_NETWORK},
+        {"CONTROLES", EngineState::UI_OPTIONS_CONTROLS},
     };
 
     // Menu autêntico com sistema de abas fiéis ao Age of Mythology: The Titans
@@ -48,7 +48,7 @@ void Engine::create_options_menu() {
     ui_->add_background_quad({vw * 0.95f - 2.0f, vh * 0.05f}, {2.0f, vh * 0.9f}, INVALID_TEXTURE, 0xFFFFD000);
 
     // Título
-    ui_->add_label("CONFIGURACOES", {vw * 0.5f - 140.0f * sx, vh * 0.08f}, 28.0f * sy, 0xFFFFD000);
+    ui_->add_label("CONFIGURACIÓN", {vw * 0.5f - 140.0f * sx, vh * 0.08f}, 28.0f * sy, 0xFFFFD000);
 
     // ── Importação dos dados originais do jogo (Android SAF) ────────────────
     const float import_w = std::min(280.0f * sx, vw * 0.28f);
@@ -57,7 +57,7 @@ void Engine::create_options_menu() {
     const float import_y = vh * 0.07f;
 
     ui_->add_button({import_x, import_y}, {import_w, import_h},
-                    "IMPORTAR DADOS DO JOGO",
+                    "IMPORTAR DATOS DEL JUEGO",
                     [this]() {
                         if (!request_game_data_import()) {
                             LOGW("Nao foi possivel abrir o seletor de pasta do jogo");
@@ -65,9 +65,9 @@ void Engine::create_options_menu() {
                     });
 
     if (!archives_loaded_) {
-        ui_->add_label("Dados do jogo: carregados",
+        ui_->add_label("Datos del juego: cargados",
                        {import_x, import_y + import_h + 6.0f * sy}, 12.0f * sy, 0xFF88FF88);
-        ui_->add_label("Selecione a pasta que contem data/ e textures/.",
+        ui_->add_label("Selecciona la carpeta que contiene data/ y textures/.",
                        {import_x, import_y + import_h + 26.0f * sy}, 10.0f * sy, 0xFFCCCCCC);
     }
 
@@ -151,7 +151,7 @@ void Engine::create_options_menu() {
         cy += ctrl_h + gap;
 
         int music_pct = static_cast<int>(std::round(music_volume_ * 100.0f));
-        std::snprintf(buf, sizeof(buf), "Volume da Musica: %d%%", music_pct);
+        std::snprintf(buf, sizeof(buf), "Volumen de música: %d%%", music_pct);
         auto* b_music = ui_->add_button({x, cy}, {col_w, ctrl_h}, buf, [this]() {
             int pct = static_cast<int>(std::round(music_volume_ * 100.0f));
             pct = (pct >= 100) ? 0 : (pct + 10);
@@ -164,7 +164,7 @@ void Engine::create_options_menu() {
         cy += ctrl_h + gap;
 
         int sfx_pct = static_cast<int>(std::round(sfx_volume_ * 100.0f));
-        std::snprintf(buf, sizeof(buf), "Volume dos Efeitos: %d%%", sfx_pct);
+        std::snprintf(buf, sizeof(buf), "Volumen de efectos: %d%%", sfx_pct);
         auto* b_sfx = ui_->add_button({x, cy}, {col_w, ctrl_h}, buf, [this]() {
             int pct = static_cast<int>(std::round(sfx_volume_ * 100.0f));
             pct = (pct >= 100) ? 0 : (pct + 10);
@@ -176,7 +176,7 @@ void Engine::create_options_menu() {
         if (b_sfx) { b_sfx->text_color = 0xFFFFD000; b_sfx->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        std::string mus_label = music_enabled_ ? "Musica: LIGADA" : "Musica: DESLIGADA";
+        std::string mus_label = music_enabled_ ? "Música: ACTIVADA" : "Música: DESACTIVADA";
         auto* b_mus_toggle = ui_->add_button({x, cy}, {col_w, ctrl_h}, mus_label, [this]() {
             music_enabled_ = !music_enabled_;
             if (audio_) audio_->set_music_enabled(music_enabled_);
@@ -189,7 +189,7 @@ void Engine::create_options_menu() {
         }
         cy += ctrl_h + gap;
 
-        std::string sfx_label = sfx_enabled_ ? "Efeitos Sonoros: LIGADOS" : "Efeitos Sonoros: DESLIGADOS";
+        std::string sfx_label = sfx_enabled_ ? "Efectos de sonido: ACTIVADOS" : "Efectos de sonido: DESACTIVADOS";
         auto* b_sfx_toggle = ui_->add_button({x, cy}, {col_w, ctrl_h}, sfx_label, [this]() {
             sfx_enabled_ = !sfx_enabled_;
             if (audio_) audio_->set_sfx_enabled(sfx_enabled_);
@@ -209,9 +209,9 @@ void Engine::create_options_menu() {
     }
     // ── Aba: VIDEO ──
     else if (tab_index == 1) {
-        const char* q_str = (graphics_quality_ > 1.4f) ? "Alta" : (graphics_quality_ > 0.6f ? "Media" : "Baixa");
+        const char* q_str = (graphics_quality_ > 1.4f) ? "Alta" : (graphics_quality_ > 0.6f ? "Media" : "Baja");
         char q_buf[64];
-        std::snprintf(q_buf, sizeof(q_buf), "Qualidade Grafica: %s", q_str);
+        std::snprintf(q_buf, sizeof(q_buf), "Calidad gráfica: %s", q_str);
         auto* b_q = ui_->add_button({x, cy}, {col_w, ctrl_h}, q_buf, [this]() {
             if (graphics_quality_ < 0.6f) graphics_quality_ = 1.0f;
             else if (graphics_quality_ < 1.4f) graphics_quality_ = 2.0f;
@@ -222,7 +222,7 @@ void Engine::create_options_menu() {
         if (b_q) { b_q->text_color = 0xFFFFD000; b_q->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        std::string fps_label = show_fps_ ? "Exibir FPS: LIGADO" : "Exibir FPS: DESLIGADO";
+        std::string fps_label = show_fps_ ? "Mostrar FPS: ACTIVADO" : "Mostrar FPS: DESACTIVADO";
         auto* b_fps = ui_->add_button({x, cy}, {col_w, ctrl_h}, fps_label, [this]() {
             show_fps_ = !show_fps_;
             save_options();
@@ -234,7 +234,7 @@ void Engine::create_options_menu() {
         }
         cy += ctrl_h + gap;
 
-        auto* b_res = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Resolucao: Nativa da Tela", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_res = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Resolución: nativa de pantalla", []() {}, 0xFF221810, 0xFF443020);
         if (b_res) { b_res->text_color = 0xFFCCCCCC; b_res->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
@@ -249,11 +249,11 @@ void Engine::create_options_menu() {
         if (b_dif) { b_dif->text_color = 0xFFFFD000; b_dif->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_tips = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Dicas de Jogo: Ativadas", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_tips = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Consejos de juego: activados", []() {}, 0xFF221810, 0xFF443020);
         if (b_tips) { b_tips->text_color = 0xFFCCCCCC; b_tips->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_spd = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Velocidade do Jogo: Normal (1.0x)", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_spd = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Velocidad del juego: normal (1,0x)", []() {}, 0xFF221810, 0xFF443020);
         if (b_spd) { b_spd->text_color = 0xFFCCCCCC; b_spd->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
@@ -264,20 +264,20 @@ void Engine::create_options_menu() {
     }
     // ── Aba: NETWORK ──
     else if (tab_index == 3) {
-        auto* b_upnp = ui_->add_button({x, cy}, {col_w, ctrl_h}, "UPnP: Ativado", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_upnp = ui_->add_button({x, cy}, {col_w, ctrl_h}, "UPnP: activado", []() {}, 0xFF221810, 0xFF443020);
         if (b_upnp) { b_upnp->text_color = 0xFFCCCCCC; b_upnp->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_port = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Porta Padrao: 2300", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_port = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Puerto predeterminado: 2300", []() {}, 0xFF221810, 0xFF443020);
         if (b_port) { b_port->text_color = 0xFFCCCCCC; b_port->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_mp = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Abrir Multiplayer LAN", [this]() { open_multiplayer(); }, 0xFF332211, 0xFF553311);
+        auto* b_mp = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Abrir multijugador en red local", [this]() { open_multiplayer(); }, 0xFF332211, 0xFF553311);
         if (b_mp) { b_mp->text_color = 0xFFFFD000; b_mp->text_size = 17.0f * sy; }
     }
     // ── Aba: CONTROLS ──
     else if (tab_index == 4) {
-        std::string joy_label = enable_virtual_joystick_ ? "Joystick Virtual: ATIVADO" : "Joystick Virtual: DESATIVADO";
+        std::string joy_label = enable_virtual_joystick_ ? "Joystick virtual: ACTIVADO" : "Joystick virtual: DESACTIVADO";
         auto* b_joy = ui_->add_button({x, cy}, {col_w, ctrl_h}, joy_label, [this]() {
             enable_virtual_joystick_ = !enable_virtual_joystick_;
             save_options();
@@ -290,7 +290,7 @@ void Engine::create_options_menu() {
         cy += ctrl_h + gap;
 
         char sens_buf[64];
-        std::snprintf(sens_buf, sizeof(sens_buf), "Sensibilidade Touch: %.1fx", touch_sensitivity_);
+        std::snprintf(sens_buf, sizeof(sens_buf), "Sensibilidad táctil: %.1fx", touch_sensitivity_);
         auto* b_sens = ui_->add_button({x, cy}, {col_w, ctrl_h}, sens_buf, [this]() {
             if (touch_sensitivity_ < 0.9f) touch_sensitivity_ = 1.0f;
             else if (touch_sensitivity_ < 1.4f) touch_sensitivity_ = 1.5f;
