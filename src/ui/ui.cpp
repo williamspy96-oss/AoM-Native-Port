@@ -128,12 +128,12 @@ void UIManager::render() {
             float box_size = btn.size.y * 0.6f;
             glm::vec2 box_pos = btn.pos + glm::vec2(10.0f, (btn.size.y - box_size) * 0.5f);
             // Outer stone/gold border
-            renderer_->draw_ui_quad(box_pos, {box_size, box_size}, INVALID_TEXTURE, 0xFF886622);
+            renderer_->draw_ui_quad(box_pos, {box_size, box_size}, INVALID_TEXTURE, 0xFFD0A34A);
             // Inner background
             renderer_->draw_ui_quad(box_pos + glm::vec2(2.0f), {box_size - 4.0f, box_size - 4.0f}, INVALID_TEXTURE, 0xFF221100);
             if (btn.is_checked) {
                 // Gold checkmark fill
-                renderer_->draw_ui_quad(box_pos + glm::vec2(5.0f), {box_size - 10.0f, box_size - 10.0f}, INVALID_TEXTURE, 0xFFFFD000);
+                renderer_->draw_ui_quad(box_pos + glm::vec2(5.0f), {box_size - 10.0f, box_size - 10.0f}, INVALID_TEXTURE, 0xFFFFC94A);
             }
 
             // Checkbox label
@@ -180,7 +180,7 @@ void UIManager::render() {
             float val_x = btn.pos.x + btn.size.x - 52.0f;
             float val_y = track_y - 6.0f;
             renderer_->draw_ui_text(valBuf, {val_x + 1.0f, val_y + 1.0f}, 14.0f, 0xFF000000);
-            renderer_->draw_ui_text(valBuf, {val_x, val_y}, 14.0f, 0xFFFFD000);
+            renderer_->draw_ui_text(valBuf, {val_x, val_y}, 14.0f, 0xFFFFC94A);
             continue;
         }
 
@@ -217,7 +217,7 @@ void UIManager::render() {
     for (const auto& sl : scroll_lists_) {
         if (!sl.visible) continue;
         // Main dropdown button background
-        uint32_t bg_color = sl.bg_tex != INVALID_TEXTURE ? 0xFFFFFFFF : 0xFF221810;
+        uint32_t bg_color = sl.bg_tex != INVALID_TEXTURE ? 0xFFFFFFFF : 0xFF17120D;
         if (sl.bg_tex != INVALID_TEXTURE) {
             renderer_->draw_ui_quad(sl.pos, sl.size, sl.bg_tex, bg_color);
             if (sl.top_cap_tex != INVALID_TEXTURE) {
@@ -230,10 +230,10 @@ void UIManager::render() {
             renderer_->draw_ui_quad(sl.pos, sl.size, INVALID_TEXTURE, bg_color);
         }
         // Border
-        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y + sl.size.y - 2.0f}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y}, {2.0f, sl.size.y}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({sl.pos.x + sl.size.x - 2.0f, sl.pos.y}, {2.0f, sl.size.y}, INVALID_TEXTURE, 0xFFFFD000);
+        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y + sl.size.y - 2.0f}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({sl.pos.x, sl.pos.y}, {2.0f, sl.size.y}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({sl.pos.x + sl.size.x - 2.0f, sl.pos.y}, {2.0f, sl.size.y}, INVALID_TEXTURE, 0xFFFFC94A);
 
         // Selected item text
         if (!sl.items.empty() && sl.selected_index < static_cast<int>(sl.items.size())) {
@@ -247,7 +247,7 @@ void UIManager::render() {
         // Dropdown arrow indicator
         float arrow_x = sl.pos.x + sl.size.x - 20.0f;
         float arrow_y = sl.pos.y + (sl.size.y - 12.0f) * 0.5f;
-        renderer_->draw_ui_quad({arrow_x, arrow_y}, {12.0f, 12.0f}, INVALID_TEXTURE, 0xFFFFD000);
+        renderer_->draw_ui_quad({arrow_x, arrow_y}, {12.0f, 12.0f}, INVALID_TEXTURE, 0xFFFFC94A);
 
         // Expanded items (with scissor clipping to prevent overflow)
         if (sl.expanded) {
@@ -281,7 +281,7 @@ void UIManager::render() {
             }
             // Bottom border of expanded list
             float last_y = item_y + static_cast<float>(sl.items.size()) * sl.item_height;
-            renderer_->draw_ui_quad({sl.pos.x, last_y}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFD000);
+            renderer_->draw_ui_quad({sl.pos.x, last_y}, {sl.size.x, 2.0f}, INVALID_TEXTURE, 0xFFFFC94A);
             
             // Disable scissor test
             renderer_->set_ui_scissor(0, 0, 0, 0, false);
@@ -303,11 +303,11 @@ void UIManager::render() {
                 renderer_->draw_ui_quad({radio_x, radio_y}, {radio_size, radio_size}, rtex, 0xFFFFFFFF);
             } else {
                 // Fallback: draw circles
-                uint32_t ring_color = 0xFFFFD000;
+                uint32_t ring_color = 0xFFFFC94A;
                 renderer_->draw_ui_quad({radio_x, radio_y}, {radio_size, radio_size}, INVALID_TEXTURE, ring_color);
                 renderer_->draw_ui_quad({radio_x + 2.0f, radio_y + 2.0f}, {radio_size - 4.0f, radio_size - 4.0f}, INVALID_TEXTURE, 0xFF1A1208);
                 if (static_cast<int>(i) == rs.selected_index) {
-                    renderer_->draw_ui_quad({radio_x + 5.0f, radio_y + 5.0f}, {radio_size - 10.0f, radio_size - 10.0f}, INVALID_TEXTURE, 0xFFFFD000);
+                    renderer_->draw_ui_quad({radio_x + 5.0f, radio_y + 5.0f}, {radio_size - 10.0f, radio_size - 10.0f}, INVALID_TEXTURE, 0xFFFFC94A);
                 }
             }
             // Option label
@@ -328,10 +328,10 @@ void UIManager::render() {
             renderer_->draw_ui_quad(lst.pos, lst.size, INVALID_TEXTURE, 0xFF1A1208);
         }
         // Border
-        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y}, {lst.size.x, 1.0f}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y + lst.size.y - 1.0f}, {lst.size.x, 1.0f}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y}, {1.0f, lst.size.y}, INVALID_TEXTURE, 0xFFFFD000);
-        renderer_->draw_ui_quad({lst.pos.x + lst.size.x - 1.0f, lst.pos.y}, {1.0f, lst.size.y}, INVALID_TEXTURE, 0xFFFFD000);
+        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y}, {lst.size.x, 1.0f}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y + lst.size.y - 1.0f}, {lst.size.x, 1.0f}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({lst.pos.x, lst.pos.y}, {1.0f, lst.size.y}, INVALID_TEXTURE, 0xFFFFC94A);
+        renderer_->draw_ui_quad({lst.pos.x + lst.size.x - 1.0f, lst.pos.y}, {1.0f, lst.size.y}, INVALID_TEXTURE, 0xFFFFC94A);
 
         // Items
         for (size_t i = 0; i < lst.items.size(); ++i) {
@@ -801,7 +801,7 @@ void UIManager::render_virtual_keyboard() {
             
             if (renderer_) {
                 renderer_->draw_ui_text(display_key, {kx + kw * 0.5f - display_key.size() * 4.0f, ky + kh * 0.5f - 6.0f}, 
-                                      14.0f, 0xFFFFD000);
+                                      14.0f, 0xFFFFC94A);
             }
         }
     }
@@ -1011,7 +1011,7 @@ UIScrollList* UIManager::add_scroll_list(const glm::vec2& pos,
     sl.item_height = std::max(20.0f, size.y);
     sl.onSelectionChange = onSelectionChange;
     // Default colors
-    sl.item_colors.assign(items.size(), 0xFFFFD000);
+    sl.item_colors.assign(items.size(), 0xFFFFC94A);
     LOGI("[UI add_scroll_list] pos=(%.0f,%.0f) size=(%.0f,%.0f) items=%zu initial=%d",
          pos.x, pos.y, size.x, size.y, items.size(), sl.selected_index);
     scroll_lists_.push_back(sl);
@@ -1069,7 +1069,7 @@ UIList* UIManager::add_list(const glm::vec2& pos,
     lst.selected_index = std::clamp(initial_selection, -1, static_cast<int>(items.size()) - 1);
     lst.item_height = std::max(20.0f, size.y / std::max<size_t>(1, items.size()));
     lst.onSelectionChange = onSelectionChange;
-    lst.item_colors.assign(items.size(), 0xFFFFD000);
+    lst.item_colors.assign(items.size(), 0xFFFFC94A);
     LOGI("[UI add_list] pos=(%.0f,%.0f) size=(%.0f,%.0f) items=%zu initial=%d",
          pos.x, pos.y, size.x, size.y, items.size(), lst.selected_index);
     lists_.push_back(lst);
