@@ -1,4 +1,3 @@
-#define STB_TRUETYPE_IMPLEMENTATION
 #include "stb_truetype.h"
 #include "renderer/renderer.h"
 #include "assets/ddt_texture.h"
