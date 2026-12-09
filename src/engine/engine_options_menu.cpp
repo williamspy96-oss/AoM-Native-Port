@@ -202,7 +202,7 @@ void Engine::create_options_menu() {
         }
         cy += ctrl_h + gap;
 
-        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "SALVAR CONFIGURACOES", [this]() {
+        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "GUARDAR CONFIGURACIÓN", [this]() {
             save_options();
         }, 0xFF332211, 0xFF553311);
         if (b_save) { b_save->text_color = 0xFFFFD000; b_save->text_size = 17.0f * sy; }
@@ -238,14 +238,14 @@ void Engine::create_options_menu() {
         if (b_res) { b_res->text_color = 0xFFCCCCCC; b_res->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "SALVAR CONFIGURACOES", [this]() {
+        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "GUARDAR CONFIGURACIÓN", [this]() {
             save_options();
         }, 0xFF332211, 0xFF553311);
         if (b_save) { b_save->text_color = 0xFFFFD000; b_save->text_size = 17.0f * sy; }
     }
     // ── Aba: GAMEPLAY ──
     else if (tab_index == 2) {
-        auto* b_dif = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Dificuldade: Normal", []() {}, 0xFF221810, 0xFF443020);
+        auto* b_dif = ui_->add_button({x, cy}, {col_w, ctrl_h}, "Dificultad: Normal", []() {}, 0xFF221810, 0xFF443020);
         if (b_dif) { b_dif->text_color = 0xFFFFD000; b_dif->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
@@ -257,7 +257,7 @@ void Engine::create_options_menu() {
         if (b_spd) { b_spd->text_color = 0xFFCCCCCC; b_spd->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "SALVAR CONFIGURACOES", [this]() {
+        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "GUARDAR CONFIGURACIÓN", [this]() {
             save_options();
         }, 0xFF332211, 0xFF553311);
         if (b_save) { b_save->text_color = 0xFFFFD000; b_save->text_size = 17.0f * sy; }
@@ -301,7 +301,7 @@ void Engine::create_options_menu() {
         if (b_sens) { b_sens->text_color = 0xFFFFD000; b_sens->text_size = 17.0f * sy; }
         cy += ctrl_h + gap;
 
-        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "SALVAR CONFIGURACOES", [this]() {
+        auto* b_save = ui_->add_button({x, cy}, {col_w, ctrl_h}, "GUARDAR CONFIGURACIÓN", [this]() {
             save_options();
         }, 0xFF332211, 0xFF553311);
         if (b_save) { b_save->text_color = 0xFFFFD000; b_save->text_size = 17.0f * sy; }
@@ -309,7 +309,7 @@ void Engine::create_options_menu() {
 
     // ── Botão VOLTAR (destacado com borda dourada e hitbox acessível) ──
     ui_->add_background_quad({back_x - 2.0f, back_y - 2.0f}, {back_w + 4.0f, back_h + 4.0f}, INVALID_TEXTURE, 0xFFFFD000);
-    auto* back_btn = ui_->add_button({back_x, back_y}, {back_w, back_h}, "VOLTAR",
+    auto* back_btn = ui_->add_button({back_x, back_y}, {back_w, back_h}, "VOLVER",
                                     [this]() {
                                         return_to_main_menu();
                                     }, 0xFF332211, 0xFF553311);
