@@ -1951,11 +1951,17 @@ void Engine::create_main_menu_fallback() {
     const float sx = vw / 1024.0f;
     const float sy = vh / 768.0f;
 
-    // Panel de piedra oscura con doble filete dorado, inspirado en la
-    // arquitectura monumental del juego. Se dibuja antes de los controles.
-    const float px = vw * 0.055f;
+    // La ilustración de The Titans ocupa toda la pantalla. Se coloca primero
+    // para que los paneles y controles queden por encima de la imagen.
+    if (main_menu_tex_ != INVALID_TEXTURE) {
+        ui_->add_background_quad({0.0f, 0.0f}, {vw, vh}, main_menu_tex_, 0xFFFFFFFF);
+    }
+
+    // Panel de piedra oscura con doble filete dorado, situado a la derecha
+    // para conservar visibles el logotipo y el titán de la ilustración.
+    const float pw = vw * 0.335f;
+    const float px = vw - pw - vw * 0.035f;
     const float py = vh * 0.075f;
-    const float pw = vw * 0.355f;
     const float ph = vh * 0.85f;
 
     auto add_panel = [this](float x, float y, float w, float h, uint32_t color) {

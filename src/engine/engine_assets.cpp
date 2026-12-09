@@ -197,7 +197,11 @@ bool Engine::load_core_ui_textures() {
         loading_tex_ = splash_tex_;
 
     // --- 3. Main Menu background (authentic stone frame + background) ---
-    main_menu_tex_ = load_png_asset("main_menu.png");
+    // Fondo personalizado del menú principal (imagen oficial aportada por el usuario).
+    // stb_image detecta JPEG y PNG aunque la función conserve el nombre histórico.
+    main_menu_tex_ = load_png_asset("main_menu.jpg");
+    if (main_menu_tex_ == INVALID_TEXTURE)
+        main_menu_tex_ = load_png_asset("main_menu.png");
     if (main_menu_tex_ == INVALID_TEXTURE)
         main_menu_tex_ = load_png_asset("mainmenu.png");
     // NÃO fazer fallback para loading_tex_ — MAIN_MENU usa cenário 3D, não imagem estática

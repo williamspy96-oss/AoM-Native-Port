@@ -62,12 +62,19 @@ void UIManager::render() {
 
     renderer_->begin_ui();
 
-    // PASS 1: Render background panels first (z-order inferior)
-    // São botões com normal_tex == INVALID_TEXTURE e label vazio
+    // PASS 1: Renderizar primero todos los fondos no interactivos.
+    // Esto permite dibujar la imagen a pantalla completa y superponer después
+    // los paneles translúcidos del menú.
     for (const auto& btn : buttons_) {
         if (!btn.visible) continue;
-        if (btn.label.empty() && btn.normal_tex == INVALID_TEXTURE && btn.size.x > 50.0f && btn.size.y > 50.0f) {
-            // Provavelmente um painel de fundo
+        if (!btn.interactive && btn.label.empty()) {
+            if (btn.current_color != 0x00000000) {
+                renderer_->draw_ui_quad(btn.pos, btn.size, btn.normal_tex, btn.current_color);
+            }
+            continue;
+        }
+        if (btn.label.empty() && btn.normal_tex == INVALID_TEXTURE &&
+            btn.size.x > 50.0f && btn.size.y > 50.0f) {
             if (btn.current_color != 0x00000000) {
                 renderer_->draw_ui_quad(btn.pos, btn.size, INVALID_TEXTURE, btn.current_color);
             }
@@ -84,10 +91,10 @@ void UIManager::render() {
     // PASS 3: Render buttons (interactive elements)
     for (const auto& btn : buttons_) {
         if (!btn.visible) continue;
-        // Skip background panels (already rendered in pass 1)
-        if (btn.label.empty() && btn.normal_tex == INVALID_TEXTURE && btn.size.x > 50.0f && btn.size.y > 50.0f) {
-            continue;
-        }
+        // Omitir fondos no interactivos y paneles ya dibujados en el primer pase.
+        if (!btn.interactive && btn.label.empty()) continue;
+        if (btn.label.empty() && btn.normal_tex == INVALID_TEXTURE &&
+            btn.size.x > 50.0f && btn.size.y > 50.0f) continue;
         // Determine texture to draw based on state
         TextureHandle cur_tex = btn.normal_tex;
         if (btn.current_color == btn.pressed_color && btn.pressed_tex != INVALID_TEXTURE) {
