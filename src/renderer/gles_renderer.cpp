@@ -1929,12 +1929,13 @@ public:
             if (cp == 0xC7) return 'C';
             if (cp >= 0xC8 && cp <= 0xCB) return 'E';
             if (cp >= 0xCC && cp <= 0xCF) return 'I';
+            if (cp == 0xD1) return 'N'; // Ñ
             if (cp >= 0xD2 && cp <= 0xD6) return 'O';
             if (cp >= 0xD9 && cp <= 0xDC) return 'U';
             if (cp >= 0xE0 && cp <= 0xE5) return 'a';
             if (cp == 0xE7) return 'c';
             if (cp >= 0xE8 && cp <= 0xEB) return 'e';
-            if (cp >= 0xEC && cp <= 0xEF) return 'i';
+            if (cp == 0xF1) return 'n'; // ñ
             if (cp >= 0xF2 && cp <= 0xF6) return 'o';
             if (cp >= 0xF9 && cp <= 0xFC) return 'u';
             return '?';
