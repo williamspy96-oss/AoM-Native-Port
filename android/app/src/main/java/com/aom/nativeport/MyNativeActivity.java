@@ -55,11 +55,6 @@ import java.util.List;
 
 
 public class MyNativeActivity extends android.app.NativeActivity {
-    static {
-        System.loadLibrary("c++_shared");
-        System.loadLibrary("aom_native");
-    }
-
     private static final String TAG = "AoM-Activity";
 
     // Native keyboard support
@@ -141,9 +136,11 @@ public class MyNativeActivity extends android.app.NativeActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
 
-        copyGameAssetsIfNeeded();
-
+        // NativeActivity must initialize first; it loads aom_native using
+        // android.app.lib_name from AndroidManifest.xml.
         super.onCreate(savedInstanceState);
+
+        copyGameAssetsIfNeeded();
 
         playIntroCinematics();
 
