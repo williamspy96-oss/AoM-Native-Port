@@ -744,7 +744,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("game_tree", tree.toString()).apply();
             startGameDataImport(tree);
         } catch (SecurityException e) {
-            Log.e(TAG, "Unable to access selected game folder", e);
+            Log.e(TAG, "No se pudo acceder a la carpeta seleccionada", e);
             android.widget.Toast.makeText(this,
                     "No se pudo acceder a la carpeta seleccionada.",
                     android.widget.Toast.LENGTH_LONG).show();
@@ -767,7 +767,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
                 "Importando los datos del juego. No cierres la aplicación...",
                 android.widget.Toast.LENGTH_LONG).show();
 
-        // A cópia de vários gigabytes não pode rodar na thread de UI (ANR).
+        // La copia de varios gigabytes no puede ejecutarse en el hilo de interfaz (ANR).
         new Thread(() -> {
             boolean copied = false;
             try {
@@ -781,8 +781,8 @@ public class MyNativeActivity extends android.app.NativeActivity {
                 Log.e(TAG, "Game data import failed", e);
             }
 
-            // A cópia é "best effort": um arquivo opcional inacessível não pode
-            // invalidar a importação se os BARs principais chegaram ao destino.
+            // La copia es de mejor esfuerzo: un archivo opcional inaccesible no puede
+            // invalidar la importación si los archivos BAR principales llegaron al destino.
             final boolean imported = hasImportedGameData();
             Log.i(TAG, "Game data import finished (tree copy complete=" + copied + ", usable=" + imported + ")");
             runOnUiThread(() -> {
