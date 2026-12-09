@@ -52,7 +52,7 @@ struct EngineConfig {
     bool enable_touch_ui = true;
     float render_scale = 1.0f;
     int max_fps = 60;
-    std::string language = "portuguese";
+    std::string language = "spanish";
 };
 
 class GameplayWorld;
