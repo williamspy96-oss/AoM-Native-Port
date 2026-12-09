@@ -172,18 +172,18 @@ void Engine::create_load_game_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
 
-    ui_->add_label("CARREGAR JOGO", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_label("CARGAR PARTIDA", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
 
     const std::string sp = save_game_path();
     const bool found = has_valid_save(sp);
     if (found) {
-        ui_->add_label("Jogo salvo encontrado!", {vw * 0.5f - 110.0f, vh * 0.38f}, 20.0f, 0xFF76FF03);
+        ui_->add_label("¡Partida guardada encontrada!", {vw * 0.5f - 110.0f, vh * 0.38f}, 20.0f, 0xFF76FF03);
         ui_->add_label(sp, {vw * 0.5f - 180.0f, vh * 0.44f}, 14.0f, 0xFF88DDFF);
         float btn_w = 240.0f, btn_h = 48.0f;
         ui_->add_button({(vw - btn_w) * 0.5f, vh * 0.54f}, {btn_w, btn_h}, "CONTINUAR PARTIDA",
                        [this]() { load_game(); });
     } else {
-        ui_->add_label("Nenhum jogo salvo encontrado.", {vw * 0.5f - 140.0f, vh * 0.45f}, 20.0f, 0xFFCCCCCC);
+        ui_->add_label("No se encontraron partidas guardadas.", {vw * 0.5f - 140.0f, vh * 0.45f}, 20.0f, 0xFFCCCCCC);
     }
 
     float back_w = 200.0f;
@@ -198,15 +198,15 @@ void Engine::open_saved_game_browser() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
 
-    ui_->add_label("CARREGAR JOGO", {vw * 0.5f - 110.0f, vh * 0.08f}, 32.0f, 0xFFFFD000);
+    ui_->add_label("CARGAR PARTIDA", {vw * 0.5f - 110.0f, vh * 0.08f}, 32.0f, 0xFFFFD000);
 
     // Listar saves
     const auto saves = list_saved_games();
     if (saves.empty()) {
-        ui_->add_label("Nenhum jogo salvo encontrado.", {vw * 0.5f - 150.0f, vh * 0.35f}, 20.0f, 0xFFCCCCCC);
+        ui_->add_label("No se encontraron partidas guardadas.", {vw * 0.5f - 150.0f, vh * 0.35f}, 20.0f, 0xFFCCCCCC);
     } else {
         // Cabeçalho da lista
-        ui_->add_label("Slots salvos:", {vw * 0.1f, vh * 0.18f}, 18.0f, 0xFFDDDDDD);
+        ui_->add_label("Partidas guardadas:", {vw * 0.1f, vh * 0.18f}, 18.0f, 0xFFDDDDDD);
 
         const float item_h = 40.0f;
         const float start_y = vh * 0.23f;
@@ -290,12 +290,12 @@ void Engine::open_save_game_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
 
-    ui_->add_label("SALVAR JOGO", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_label("GUARDAR PARTIDA", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
 
     // Mostrar slots existentes
     const auto saves = list_saved_games();
     if (saves.empty()) {
-        ui_->add_label("Nenhum slot salvo. Novo save será criado.", {vw * 0.5f - 180.0f, vh * 0.35f}, 18.0f, 0xFFCCCCCC);
+        ui_->add_label("No hay partidas guardadas. Se creará una nueva.", {vw * 0.5f - 180.0f, vh * 0.35f}, 18.0f, 0xFFCCCCCC);
     } else {
         ui_->add_label("Slots existentes (sobrescrever ou novo):", {vw * 0.1f, vh * 0.2f}, 18.0f, 0xFFDDDDDD);
         const float item_h = 36.0f;
@@ -317,7 +317,7 @@ void Engine::open_save_game_menu() {
     float btn_w = 200.0f, btn_h = 48.0f;
     float spacing = 10.0f;
 
-    ui_->add_button({(vw - btn_w) * 0.5f, vh * 0.65f}, {btn_w, btn_h}, "SALVAR COMO " + std::string(auto_name),
+    ui_->add_button({(vw - btn_w) * 0.5f, vh * 0.65f}, {btn_w, btn_h}, "GUARDAR COMO " + std::string(auto_name),
                    [this, auto_name]() { save_game_slot(auto_name); });
 
     float back_w = 200.0f, back_h = 44.0f;
