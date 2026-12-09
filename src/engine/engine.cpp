@@ -531,7 +531,7 @@ void Engine::render() {
             renderer_->draw_ui_quad({0.0f, 0.0f}, {vw, vh}, INVALID_TEXTURE, 0xFF111111);
             renderer_->draw_ui_text("ENSEMBLE STUDIOS", {vw * 0.5f - 140.0f, vh * 0.45f}, 28.0f, 0xFFFFD000);
         }
-        renderer_->draw_ui_text("Toque na tela para pular...", {vw * 0.5f - 110.0f, vh - 50.0f}, 16.0f, 0x88FFFFFF);
+        renderer_->draw_ui_text("Toca la pantalla para omitir...", {vw * 0.5f - 110.0f, vh - 50.0f}, 16.0f, 0x88FFFFFF);
     } else if (state_ == EngineState::LOADING) {
         // Draw Loading Temple Art fullscreen
         if (loading_tex_ != INVALID_TEXTURE) {
