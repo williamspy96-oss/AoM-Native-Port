@@ -259,18 +259,18 @@ std::string Engine::get_campaign_briefing(const std::string& filename, const std
     for (char& c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     
     if (lower.find("aomsp01") != std::string::npos || lower.find("omens") != std::string::npos) {
-        return "Defenda as praias e a cidadela de Atlantida contra o ataque repentino dos piratas sob o comando de Kamos.";
+        return "Defiende las playas y la ciudadela de la Atlántida del ataque sorpresa de los piratas al mando de Kamos.";
     }
     if (lower.find("aomsp02") != std::string::npos) {
-        return "Persiga os invasores sobreviventes para proteger o porto e recuperar as reliquias sagradas de Poseidon.";
+        return "Persigue a los invasores supervivientes para proteger el puerto y recuperar las reliquias sagradas de Poseidón.";
     }
     if (lower.find("aomsp03") != std::string::npos) {
-        return "Desembarque na ilha dos piratas e destrua o acampamento fortificado para restaurar a ordem nos mares.";
+        return "Desembarca en la isla de los piratas y destruye el campamento fortificado para restablecer el orden en los mares.";
     }
     if (lower.find("aomsp04") != std::string::npos) {
-        return "Reuna a frota atlante e navegue pelo Mar Egeu rumo a Troia para responder ao chamado de Agamemnon.";
+        return "Reúne la flota atlante y navega por el mar Egeo hacia Troya para responder al llamado de Agamenón.";
     }
-    return "Comande suas tropas com sabedoria, desenvolva a economia e alcance os objetivos estrategicos do cenario.";
+    return "Dirige tus tropas con sabiduría, desarrolla la economía y alcanza los objetivos estratégicos del escenario.";
 }
 
 // Inicia o cenario de campanha selecionado
@@ -1472,7 +1472,7 @@ void Engine::create_scenario_set_dlg_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("SCENARIO SET DLG", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_label("CONFIGURACIÓN DE ESCENARIO", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
     ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
@@ -1969,7 +1969,7 @@ void Engine::create_main_menu_from_xmb() {
         size_t created = show_ui_layout("uipregamenew.xmb");
         if (created > 0) {
             LOGI("create_main_menu_from_xmb: uipregamenew.xmb aplicado com %zu elementos", created);
-            ui_->add_label("TESTE DE FONTE", {100.0f, 100.0f}, 32.0f, 0xFFFF0000);
+            ui_->add_label("PRUEBA DE FUENTE", {100.0f, 100.0f}, 32.0f, 0xFFFF0000);
             if (!archives_loaded_) {
                 ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
                     {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
