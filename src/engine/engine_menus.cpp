@@ -319,7 +319,7 @@ void Engine::create_game_list_menu() {
     const float sy = vh / 768.0f;
     ui_->add_label("LISTA DE JOGOS", {vw * 0.5f - 130.0f, vh * 0.08f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -328,8 +328,8 @@ void Engine::create_alternates_dialog_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("ALTERNATES DIALOG", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_label("DIÁLOGO DE ALTERNATIVAS", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -338,8 +338,8 @@ void Engine::create_animation_dlg_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("ANIMATION DLG", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_label("DIÁLOGO DE ANIMACIÓN", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -349,7 +349,7 @@ void Engine::create_arena_setup_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("ARENA SETUP", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -359,7 +359,7 @@ void Engine::create_army_edit_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("ARMY EDIT", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -369,7 +369,7 @@ void Engine::create_autopatcher_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("AUTOPATCHER DIALOG", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -379,7 +379,7 @@ void Engine::create_camera_editor_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("CAMERA EDITOR", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -392,8 +392,8 @@ void Engine::create_campaign_menu() {
         LOGW("create_campaign_menu: falha ao carregar uicampaign.xmb, usando fallback procedural");
         const float vw = static_cast<float>(config_.window_width);
         const float vh = static_cast<float>(config_.window_height);
-        ui_->add_label("CAMPAIGN", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+        ui_->add_label("CAMPAÑA", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                         [this]() { return_to_main_menu(); });
         return;
     }
@@ -403,8 +403,8 @@ void Engine::create_campaign_menu() {
         LOGW("create_campaign_menu: uicampaign.xmb criou 0 elementos, usando fallback");
         const float vw = static_cast<float>(config_.window_width);
         const float vh = static_cast<float>(config_.window_height);
-        ui_->add_label("CAMPAIGN", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+        ui_->add_label("CAMPAÑA", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                         [this]() { return_to_main_menu(); });
         return;
     }
@@ -589,9 +589,9 @@ void Engine::create_campaign_editor_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("CAMPAIGN EDITOR", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f,
+    ui_->add_label("EDITOR DE CAMPAÑA", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -600,9 +600,9 @@ void Engine::create_campaign_nloanding_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("CAMPAIGN NLOANDING", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f,
+    ui_->add_label("CAMPAÑA NLOANDING", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -611,9 +611,9 @@ void Engine::create_campaign_setup_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("CAMPAIGN SETUP", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
+    ui_->add_label("CONFIGURACIÓN DE CAMPAÑA", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -624,7 +624,7 @@ void Engine::create_chat_dialog_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("CHAT DIALOG", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -635,7 +635,7 @@ void Engine::create_liff_dialog_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("LIFF DIALOG", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -646,7 +646,7 @@ void Engine::create_combat_comparison_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("COMBAT COMPARISON", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -657,7 +657,7 @@ void Engine::create_customize_opp_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("CUSTOMIZE OPPONENT", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -668,7 +668,7 @@ void Engine::create_default_loading_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("DEFAULT LOADING", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -679,7 +679,7 @@ void Engine::create_editor_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("EDITOR MENU", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -690,7 +690,7 @@ void Engine::create_editor_palettes_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("EDITOR PALETTES", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -701,7 +701,7 @@ void Engine::create_edit_unit_dlg_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("EDIT UNIT DLG", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -712,7 +712,7 @@ void Engine::create_eula_menu() {
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("EULA", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -721,9 +721,9 @@ void Engine::create_fake_techtree_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("FAKE TECHTREE", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
+    ui_->add_label("ÁRBOL TECNOLÓGICO", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f,
                    0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -735,7 +735,7 @@ void Engine::create_file_manager_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("FILE MANAGER", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -745,7 +745,7 @@ void Engine::create_friends_dialogs_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("FRIENDS DIALOGS", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -755,7 +755,7 @@ void Engine::create_game_palettes_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("GAME PALETTES", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -764,8 +764,8 @@ void Engine::create_game_settings_dialog_menu() {
     clear_ui();
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
-    ui_->add_label("GAME SETTINGS DIALOG", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_label("AJUSTES DE PARTIDA", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -775,7 +775,7 @@ void Engine::create_generic_entry_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("GENERIC ENTRY DIALOG", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -785,7 +785,7 @@ void Engine::create_god_buffet_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("GOD BUFFET DIALOG", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -796,7 +796,7 @@ void Engine::create_god_picker_menu() {
     const float vh = static_cast<float>(config_.window_height);
 
     // Título
-    ui_->add_label("SELECIONAR CIVILIZAÇÃO E DEUS", {vw * 0.5f - 180.0f, vh * 0.10f}, 32.0f, 0xFFFFD000);
+    ui_->add_label("SELECCIONAR CIVILIZACIÓN Y DIOS", {vw * 0.5f - 180.0f, vh * 0.10f}, 32.0f, 0xFFFFD000);
 
     // Linha de informação
     std::string info_text = "Civilização: " + god_picker_civilization_ + " | Deus Menor: " + god_picker_minor_god_;
@@ -810,12 +810,12 @@ void Engine::create_god_picker_menu() {
 
     // --- Coluna Esquerda: Civilizações ---
     float y = vh * 0.18f;
-    ui_->add_label("CIVILIZAÇÕES", {col1_x, y}, 20.0f, 0xFFFFD000);
+    ui_->add_label("CIVILIZACIONES", {col1_x, y}, 20.0f, 0xFFFFD000);
     y += 30.0f;
 
     // Botões de civilização - baseadas no Age of Mythology The Titans
     static const char* civilizations[] = {
-        "Grego", "Egípcio", "Nórdico", "Atlante", "Aleatório"
+        "Griego", "Egipcio", "Nórdico", "Atlante", "Aleatorio"
     };
 
     // Associated minor god indices for each civilization (index into minor_gods[] array)
@@ -839,13 +839,13 @@ void Engine::create_god_picker_menu() {
 
     // --- Coluna Direita: Deuses Menores ---
     y = vh * 0.18f;
-    ui_->add_label("DEUSES MENORES", {col2_x, y}, 20.0f, 0xFFFFD000);
+    ui_->add_label("DIOSES MENORES", {col2_x, y}, 20.0f, 0xFFFFD000);
     y += 30.0f;
 
     // Mostrar todos os deuses, highlightar o selecionado e associar à civilização
     static const char* minor_gods[] = {
         "Zeus", "Poseidon", "Hades", "Rá", "Isis", "Set",
-        "Thor", "Odin", "Loki", "Kronos", "Oranos", "Gaia", "Aleatório"
+        "Thor", "Odin", "Loki", "Kronos", "Oranos", "Gaia", "Aleatorio"
     };
 
     y = vh * 0.18f;
@@ -855,13 +855,13 @@ void Engine::create_god_picker_menu() {
         uint32_t color = (god_picker_minor_god_ == god_name) ? 0xAA184818 : 0xAA552211;
         
         // Check if this god is associated with the current civilization
-        int start = civ_god_start[0]; // default Grego
+        int start = civ_god_start[0]; // default Griego
         int count = civ_god_count[0];
-        if (god_picker_civilization_ == "Grego") { start = civ_god_start[0]; count = civ_god_count[0]; }
-        else if (god_picker_civilization_ == "Egípcio") { start = civ_god_start[1]; count = civ_god_count[1]; }
+        if (god_picker_civilization_ == "Griego") { start = civ_god_start[0]; count = civ_god_count[0]; }
+        else if (god_picker_civilization_ == "Egipcio") { start = civ_god_start[1]; count = civ_god_count[1]; }
         else if (god_picker_civilization_ == "Nórdico") { start = civ_god_start[2]; count = civ_god_count[2]; }
         else if (god_picker_civilization_ == "Atlante") { start = civ_god_start[3]; count = civ_god_count[3]; }
-        else if (god_picker_civilization_ == "Aleatório") { start = civ_god_start[4]; count = civ_god_count[4]; }
+        else if (god_picker_civilization_ == "Aleatorio") { start = civ_god_start[4]; count = civ_god_count[4]; }
         
         bool associated = (i >= start && i < start + count);
 
@@ -881,7 +881,7 @@ void Engine::create_god_picker_menu() {
                              god_picker_civilization_.c_str(), god_picker_minor_god_.c_str());
                         set_state(EngineState::MAIN_MENU); // Return to main menu, game start will use the selection
                     }, 0xAA204060, 0xAA306090);
-    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.88f}, {back_w, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.88f}, {back_w, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -891,7 +891,7 @@ void Engine::create_help_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("HELP DIALOG", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -901,7 +901,7 @@ void Engine::create_host_game_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("HOST GAME DIALOG", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -911,7 +911,7 @@ void Engine::create_hotkeys_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("HOTKEYS", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -921,7 +921,7 @@ void Engine::create_hotkey_setup_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("HOTKEY SETUP", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -931,7 +931,7 @@ void Engine::create_image_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("IMAGE DIALOG", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -941,7 +941,7 @@ void Engine::create_ingame_msg_1_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("INGAME MSG 1", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -951,7 +951,7 @@ void Engine::create_ingame_msg_2_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("INGAME MSG 2", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -961,7 +961,7 @@ void Engine::create_ingame_msg_3_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("INGAME MSG 3", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -971,7 +971,7 @@ void Engine::create_ingame_msg_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("INGAME MSG DIALOG", {vw * 0.5f - 170.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -981,7 +981,7 @@ void Engine::create_launch_screen_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("LAUNCH SCREEN", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -991,7 +991,7 @@ void Engine::create_layout_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("LAYOUT", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1001,7 +1001,7 @@ void Engine::create_low_detail_background_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("LOW DETAIL BACKGROUND", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1011,7 +1011,7 @@ void Engine::create_main_alt_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MAIN", {vw * 0.5f - 80.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1021,7 +1021,7 @@ void Engine::create_map_picker_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MAP PICKER", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1031,7 +1031,7 @@ void Engine::create_message_dialogs_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MESSAGE DIALOGS", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1041,7 +1041,7 @@ void Engine::create_motd_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MOTD", {vw * 0.5f - 80.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1051,7 +1051,7 @@ void Engine::create_mp_custom_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP CUSTOM", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1061,7 +1061,7 @@ void Engine::create_mp_eso_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP ESO", {vw * 0.5f - 80.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1071,7 +1071,7 @@ void Engine::create_mp_friends_list_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP FRIENDS LIST", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1081,7 +1081,7 @@ void Engine::create_mp_help_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP HELP", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1091,7 +1091,7 @@ void Engine::create_mp_planip_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP PLANIP", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1101,7 +1101,7 @@ void Engine::create_mp_launch_screen_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP LAUNCH SCREEN", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1111,7 +1111,7 @@ void Engine::create_mp_login_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP LOGIN", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1121,7 +1121,7 @@ void Engine::create_mp_other_settings_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP OTHER SETTINGS", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1131,7 +1131,7 @@ void Engine::create_mp_passport_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP PASSPORT", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1141,7 +1141,7 @@ void Engine::create_mp_passport_taken_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP PASSPORT TAKEN", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1151,7 +1151,7 @@ void Engine::create_mp_setup_final_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP SETUP FINAL", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1161,7 +1161,7 @@ void Engine::create_mp_vote_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("MP VOTE DIALOG", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1171,7 +1171,7 @@ void Engine::create_new_dialogs_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("NEW DIALOGS", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1181,7 +1181,7 @@ void Engine::create_objectives_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("OBJECTIVES", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1191,7 +1191,7 @@ void Engine::create_objectives_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("OBJECTIVES DIALOG", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1201,7 +1201,7 @@ void Engine::create_others_settings_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("OTHER SETTINGS", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1211,7 +1211,7 @@ void Engine::create_player_login_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PLAYER LOGIN", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1221,7 +1221,7 @@ void Engine::create_player_status_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PLAYER STATUS DIALOG", {vw * 0.5f - 170.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1231,7 +1231,7 @@ void Engine::create_player_status_dialog_2_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PLAYER STATUS DIALOG 2", {vw * 0.5f - 180.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1241,7 +1241,7 @@ void Engine::create_post_game_screen_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("POST GAME SCREEN", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1251,7 +1251,7 @@ void Engine::create_pregame_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1261,7 +1261,7 @@ void Engine::create_pregame_mp_test_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME MP TEST", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1271,7 +1271,7 @@ void Engine::create_pregame_msg_1_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME MSG 1", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1281,7 +1281,7 @@ void Engine::create_pregame_msg_2_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME MSG 2", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1291,7 +1291,7 @@ void Engine::create_pregame_msg_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME MSG DIALOG", {vw * 0.5f - 160.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1301,7 +1301,7 @@ void Engine::create_pregame_new_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME NEW", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1311,7 +1311,7 @@ void Engine::create_pregame_stress_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("PREGAME STRESS", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1324,7 +1324,7 @@ void Engine::create_profile_select_menu() {
         const float vw = static_cast<float>(config_.window_width);
         const float vh = static_cast<float>(config_.window_height);
         ui_->add_label("PROFILE SELECT", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+        ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                         [this]() { return_to_main_menu(); });
         return;
     }
@@ -1423,7 +1423,7 @@ void Engine::create_receive_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("RECEIVE", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1433,7 +1433,7 @@ void Engine::create_receive_connect_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("RECEIVE CONNECT", {vw * 0.5f - 130.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1443,7 +1443,7 @@ void Engine::create_rm_generation_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("RM GENERATION", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1453,7 +1453,7 @@ void Engine::create_room_dialogs_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("ROOM DIALOGS", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1463,7 +1463,7 @@ void Engine::create_sample_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SAMPLE", {vw * 0.5f - 70.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1473,7 +1473,7 @@ void Engine::create_scenario_set_dlg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SCENARIO SET DLG", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1483,7 +1483,7 @@ void Engine::create_session_connect_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SESSION CONNECT", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1506,7 +1506,7 @@ void Engine::create_single_player_setup_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SINGLE PLAYER SETUP", {vw * 0.5f - 150.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1516,7 +1516,7 @@ void Engine::create_sound_dlg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SOUND DLG", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1526,7 +1526,7 @@ void Engine::create_sound_edit_dlg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SOUND EDIT DLG", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1549,7 +1549,7 @@ void Engine::create_sound_set_dlg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SOUND SET DLG", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1559,7 +1559,7 @@ void Engine::create_sprm_setup_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("SPRM SETUP", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1569,7 +1569,7 @@ void Engine::create_stats_upload_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("STATS UPLOAD", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1579,7 +1579,7 @@ void Engine::create_status_msg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("STATUS MSG", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1589,7 +1589,7 @@ void Engine::create_strategic_map_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("STRATEGIC MAP", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1612,7 +1612,7 @@ void Engine::create_techtree_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("TECHTREE", {vw * 0.5f - 90.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1635,7 +1635,7 @@ void Engine::create_tribute_dlg_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("TRIBUTE DLG", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1645,7 +1645,7 @@ void Engine::create_trigger_editor_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("TRIGGER EDITOR", {vw * 0.5f - 120.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1655,7 +1655,7 @@ void Engine::create_trig_group_editor_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("TRIG GROUP EDITOR", {vw * 0.5f - 140.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1665,7 +1665,7 @@ void Engine::create_water_dialog_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("WATER DIALOG", {vw * 0.5f - 110.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1675,7 +1675,7 @@ void Engine::create_xs_debugger_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("XS DEBUGGER", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1685,7 +1685,7 @@ void Engine::create_ai_prompt_menu() {
     const float vw = static_cast<float>(config_.window_width);
     const float vh = static_cast<float>(config_.window_height);
     ui_->add_label("AI PROMPT", {vw * 0.5f - 100.0f, vh * 0.15f}, 32.0f, 0xFFFFD000);
-    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLTAR",
+    ui_->add_button({(vw - 200.0f) * 0.5f, vh * 0.88f}, {200.0f, 44.0f}, "VOLVER",
                     [this]() { return_to_main_menu(); });
 }
 
@@ -1726,7 +1726,7 @@ void Engine::create_credits_menu() {
 
     float back_w = 200.0f;
     float back_h = 44.0f;
-    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.84f}, {back_w, back_h}, "VOLTAR",
+    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.84f}, {back_w, back_h}, "VOLVER",
                    [this]() { return_to_main_menu(); });
 }
 
@@ -1933,7 +1933,7 @@ void Engine::create_menu_screen(
 
     float back_w = 200.0f;
     float back_h = 44.0f;
-    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.84f}, {back_w, back_h}, "VOLTAR",
+    ui_->add_button({(vw - back_w) * 0.5f, vh * 0.84f}, {back_w, back_h}, "VOLVER",
                    back_action ? back_action : [this]() { return_to_main_menu(); });
 }
 
@@ -1949,9 +1949,9 @@ void Engine::create_main_menu_from_xmb() {
         if (created > 0) {
             LOGI("create_main_menu_from_xmb: uimain.xmb aplicado com %zu elementos", created);
             if (!archives_loaded_) {
-                ui_->add_label("DADOS DO JOGO NAO ENCONTRADOS",
+                ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
                     {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-                ui_->add_label("OPCOES > IMPORTAR DADOS DO JOGO",
+                ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
                     {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
             }
             if (show_fps_) {
@@ -1971,9 +1971,9 @@ void Engine::create_main_menu_from_xmb() {
             LOGI("create_main_menu_from_xmb: uipregamenew.xmb aplicado com %zu elementos", created);
             ui_->add_label("TESTE DE FONTE", {100.0f, 100.0f}, 32.0f, 0xFFFF0000);
             if (!archives_loaded_) {
-                ui_->add_label("DADOS DO JOGO NAO ENCONTRADOS",
+                ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
                     {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-                ui_->add_label("OPCOES > IMPORTAR DADOS DO JOGO",
+                ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
                     {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
             }
             if (show_fps_) {
@@ -2011,7 +2011,7 @@ void Engine::create_main_menu_fallback() {
 
     const TitansBtn btns[] = {
         { 325.0f, "MENU_LEARN_TO_PLAY", "LEARN TO PLAY", [this]() { start_game(); }    },
-        { 365.0f, "MENU_CAMPAIGN", "CAMPAIGN", [this]() { create_campaign_menu(); } },
+        { 365.0f, "MENU_CAMPAÑA", "CAMPAÑA", [this]() { create_campaign_menu(); } },
         { 405.0f, "MENU_SINGLE_PLAYER", "SINGLE PLAYER", [this]() { create_single_player_setup_menu(); } },
         { 445.0f, "MENU_MULTIPLAYER", "MULTIPLAYER", [this]() { open_multiplayer(); } },
         { 485.0f, "MENU_OPTIONS", "OPTIONS", [this]() { open_options(); } },
@@ -2043,9 +2043,9 @@ void Engine::create_main_menu_fallback() {
     LOGI("[DIAG] create_main_menu fallback: %zu/%zu botões criados", btns_created, sizeof(btns)/sizeof(btns[0]));
 
     if (!archives_loaded_) {
-        ui_->add_label("DADOS DO JOGO NAO ENCONTRADOS",
+        ui_->add_label("NO SE ENCONTRARON LOS DATOS DEL JUEGO",
             {24.0f, vh - 64.0f}, 16.0f, 0xFFFF6666);
-        ui_->add_label("OPCOES > IMPORTAR DADOS DO JOGO",
+        ui_->add_label("OPCIONES > IMPORTAR DATOS DEL JUEGO",
             {24.0f, vh - 42.0f}, 13.0f, 0xFFFFD000);
     }
 
