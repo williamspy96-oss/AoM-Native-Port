@@ -680,36 +680,36 @@ public class MyNativeActivity extends android.app.NativeActivity {
         runOnUiThread(() -> {
             if (importInProgress) {
                 android.widget.Toast.makeText(this,
-                        "A importação de dados já está em andamento.",
+                        "La importación de datos ya está en curso.",
                         android.widget.Toast.LENGTH_LONG).show();
                 return;
             }
 
             new AlertDialog.Builder(this)
-                    .setTitle("Importar dados do jogo")
-                    .setMessage("Selecione a pasta principal da sua cópia legal do "
-                            + "Age of Mythology — a pasta que contém as subpastas "
-                            + "\"data\" e \"textures\" (por exemplo: Age of Mythology) "
-                            + "ou, em instalações antigas, os arquivos data.bar e "
-                            + "textures.bar diretamente.\n\n"
-                            + "Os arquivos serão copiados para o armazenamento privado "
-                            + "do aplicativo. A operação pode levar alguns minutos; não "
-                            + "feche o app. Não é necessário conceder acesso a todos os "
-                            + "arquivos do dispositivo.")
-                    .setPositiveButton("Escolher pasta",
+                    .setTitle("Importar datos del juego")
+                    .setMessage("Selecciona la carpeta principal de tu copia legal de "
+                            + "Age of Mythology: la carpeta que contiene las subcarpetas "
+                            + "\"data\" y \"textures\" (por ejemplo: Age of Mythology), "
+                            + "o, en instalaciones antiguas, los archivos data.bar y "
+                            + "textures.bar directamente.\n\n"
+                            + "Los archivos se copiarán al almacenamiento privado "
+                            + "de la aplicación. La operación puede tardar varios minutos; "
+                            + "no cierres la aplicación. No necesitas conceder acceso a "
+                            + "todos los archivos del dispositivo.")
+                    .setPositiveButton("Elegir carpeta",
                             (dialog, which) -> chooseGameFolder())
                     .setNegativeButton("Cancelar", null)
                     .show();
         });
     }
 
-    /** Aceita a estrutura com subpastas e a estrutura plana (data.bar/textures.bar). */
+    /** La engine necesita los dos archivos BAR principales, no solo uno. */
     private boolean directoryContainsGameData(File dir) {
-        return new File(dir, "data/data.bar").isFile()
-                || new File(dir, "textures/textures.bar").isFile()
-                || new File(dir, "data.bar").isFile()
-                || new File(dir, "textures.bar").isFile()
-                || new File(dir, "models/models.bar").isFile();
+        boolean hasData = new File(dir, "data/data.bar").isFile()
+                || new File(dir, "data.bar").isFile();
+        boolean hasTextures = new File(dir, "textures/textures.bar").isFile()
+                || new File(dir, "textures.bar").isFile();
+        return hasData && hasTextures;
     }
 
     private boolean hasImportedGameData() {
@@ -717,8 +717,6 @@ public class MyNativeActivity extends android.app.NativeActivity {
         if (root == null) return false;
         if (directoryContainsGameData(root)) return true;
 
-        // Também aceita uma pasta de primeiro nível, por exemplo
-        // .../files/AoM/Age of Mythology/{data,textures}.
         File[] children = root.listFiles();
         if (children == null) return false;
         for (File child : children) {
@@ -748,7 +746,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
         } catch (SecurityException e) {
             Log.e(TAG, "Unable to access selected game folder", e);
             android.widget.Toast.makeText(this,
-                    "Não foi possível acessar a pasta selecionada.",
+                    "No se pudo acceder a la carpeta seleccionada.",
                     android.widget.Toast.LENGTH_LONG).show();
         }
     }
@@ -759,14 +757,14 @@ public class MyNativeActivity extends android.app.NativeActivity {
         final File root = gameDataRoot();
         if (root == null) {
             android.widget.Toast.makeText(this,
-                    "Armazenamento externo do aplicativo indisponível.",
+                    "El almacenamiento externo de la aplicación no está disponible.",
                     android.widget.Toast.LENGTH_LONG).show();
             return;
         }
 
         importInProgress = true;
         android.widget.Toast.makeText(this,
-                "Importando dados do jogo. Não feche o aplicativo...",
+                "Importando los datos del juego. No cierres la aplicación...",
                 android.widget.Toast.LENGTH_LONG).show();
 
         // A cópia de vários gigabytes não pode rodar na thread de UI (ANR).
@@ -791,7 +789,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
                 importInProgress = false;
                 if (imported) {
                     android.widget.Toast.makeText(this,
-                            "Dados importados. Reiniciando o jogo...",
+                            "Datos importados. Reiniciando el juego...",
                             android.widget.Toast.LENGTH_LONG).show();
                     new android.os.Handler(android.os.Looper.getMainLooper())
                             .postDelayed(this::recreate, 800);
