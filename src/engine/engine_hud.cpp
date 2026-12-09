@@ -29,7 +29,7 @@ void Engine::create_in_game_hud() {
     const float res_y = 9.0f;
     const float res_step = std::min(150.0f, (vw - 320.0f) / 5.0f);
     res_x += res_step;
-    hud_pop_label_ = ui_->add_label("Pop: 0/25", {res_x, res_y}, 16.0f, 0xFFFFFFFF);
+    hud_pop_label_ = ui_->add_label("Población: 0/25", {res_x, res_y}, 16.0f, 0xFFFFFFFF);
 
     // Menu button at top-right
     ui_->add_button({vw - 110.0f, 5.0f}, {96.0f, 26.0f}, "MENU",
@@ -90,11 +90,11 @@ void Engine::update_in_game_hud(float dt) {
         hud_gold_label_->text = buf;
     }
     if (hud_favor_label_) {
-        std::snprintf(buf, sizeof(buf), "Favor: %d", res.favor);
+        std::snprintf(buf, sizeof(buf), "Favor divino: %d", res.favor);
         hud_favor_label_->text = buf;
     }
     if (hud_pop_label_) {
-        std::snprintf(buf, sizeof(buf), "Pop: %d/%d", cur_pop, max_pop);
+        std::snprintf(buf, sizeof(buf), "Población: %d/%d", cur_pop, max_pop);
         hud_pop_label_->text = buf;
         hud_pop_label_->color = (cur_pop >= max_pop) ? 0xFFFF4444 : 0xFFFFFFFF;
     }
@@ -151,7 +151,7 @@ void Engine::update_in_game_hud(float dt) {
                     const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Alimento" :
                                         (unit->carried_resource_type == ResourceType::WOOD) ? "Madeira" :
                                         (unit->carried_resource_type == ResourceType::GOLD) ? "Ouro" : "Favor";
-                    std::snprintf(buf, sizeof(buf), "Depositando: %d/10 %s no Centro", unit->carried_resource_amount, rname);
+                    std::snprintf(buf, sizeof(buf), "Depositando: %d/10 %s en el centro urbano", unit->carried_resource_amount, rname);
                     hud_sel_info_->text = buf;
                 } else if (unit->carried_resource_amount > 0) {
                     const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Alimento" :
@@ -160,11 +160,11 @@ void Engine::update_in_game_hud(float dt) {
                     std::snprintf(buf, sizeof(buf), "Carga: %d/10 %s", unit->carried_resource_amount, rname);
                     hud_sel_info_->text = buf;
                 } else if (unit->gather_node >= 0) {
-                    hud_sel_info_->text = "Coletando recurso...";
+                    hud_sel_info_->text = "Recolectando recursos...";
                 } else if (unit->build_target != INVALID_ENTITY) {
-                    hud_sel_info_->text = "Construindo estrutura...";
+                    hud_sel_info_->text = "Construyendo estructura...";
                 } else {
-                    hud_sel_info_->text = "Trabalhador ocioso";
+                    hud_sel_info_->text = "Trabajador inactivo";
                 }
             } else {
                 std::snprintf(buf, sizeof(buf), "Ataque: %.0f  Alcance: %.1f", unit->attack_damage, unit->attack_range);
@@ -176,7 +176,7 @@ void Engine::update_in_game_hud(float dt) {
         if (unit->team == Team::FRIENDLY) {
             if (unit->worker) {
                 if (hud_action_btn1_) {
-                    hud_action_btn1_->label = "Casa (100M)";
+                    hud_action_btn1_->label = "Casa (100 madera)";
                     hud_action_btn1_->normal_color = 0xDD2A1C0E;
                     hud_action_btn1_->onClick = [this]() {
                         placement_mode_ = PlacementMode::HOUSE;
@@ -184,7 +184,7 @@ void Engine::update_in_game_hud(float dt) {
                     };
                 }
                 if (hud_action_btn2_) {
-                    hud_action_btn2_->label = "Quartel (100M 50O)";
+                    hud_action_btn2_->label = "Cuartel (100 madera, 50 oro)";
                     hud_action_btn2_->normal_color = 0xDD2A1C0E;
                     hud_action_btn2_->onClick = [this]() {
                         placement_mode_ = PlacementMode::BARRACKS;
@@ -199,7 +199,7 @@ void Engine::update_in_game_hud(float dt) {
                     };
                 }
                 if (hud_action_btn4_) {
-                    hud_action_btn4_->label = "Centro (400M 200O)";
+                    hud_action_btn4_->label = "Centro urbano (400 madera, 200 oro)";
                     hud_action_btn4_->normal_color = 0xDD2A1C0E;
                     hud_action_btn4_->onClick = [this]() {
                         placement_mode_ = PlacementMode::TOWN_CENTER;
@@ -238,28 +238,28 @@ void Engine::update_in_game_hud(float dt) {
         }
         if (hud_sel_info_) {
             if (!bld->complete) {
-                std::snprintf(buf, sizeof(buf), "Construcao: %.0f%%", bld->progress * 100.0f);
+                std::snprintf(buf, sizeof(buf), "Construcción: %.0f%%", bld->progress * 100.0f);
                 hud_sel_info_->text = buf;
             } else if (bld->type == BuildingType::TOWN_CENTER) {
                 int q_count = gameplay_world_->get_training_queue_count(sel);
                 if (q_count > 0) {
                     float prog = gameplay_world_->get_training_progress(sel);
-                    std::snprintf(buf, sizeof(buf), "Treinando: Aldeao (%d na fila, %.0f%%)", q_count, prog * 100.0f);
+                    std::snprintf(buf, sizeof(buf), "Entrenando: aldeano (%d en cola, %.0f%%)", q_count, prog * 100.0f);
                     hud_sel_info_->text = buf;
                 } else {
-                    hud_sel_info_->text = "Fila livre (+15 Populacao)";
+                    hud_sel_info_->text = "Cola disponible (+15 de población)";
                 }
             } else if (bld->type == BuildingType::BARRACKS) {
                 int q_count = gameplay_world_->get_training_queue_count(sel);
                 if (q_count > 0) {
                     float prog = gameplay_world_->get_training_progress(sel);
-                    std::snprintf(buf, sizeof(buf), "Treinando: %s (%d fila, %.0f%%)", bld->training_unit.c_str(), q_count, prog * 100.0f);
+                    std::snprintf(buf, sizeof(buf), "Entrenando: %s (%d en cola, %.0f%%)", bld->training_unit.c_str(), q_count, prog * 100.0f);
                     hud_sel_info_->text = buf;
                 } else {
-                    hud_sel_info_->text = "Quartel pronto para producao";
+                    hud_sel_info_->text = "Cuartel listo para producir unidades";
                 }
             } else if (bld->type == BuildingType::HOUSE) {
-                hud_sel_info_->text = "Suporta +10 de Populacao";
+                hud_sel_info_->text = "Aumenta el límite de población en 10";
             } else {
                 hud_sel_info_->text = "";
             }
@@ -268,7 +268,7 @@ void Engine::update_in_game_hud(float dt) {
         if (bld->team == Team::FRIENDLY && bld->complete) {
             if (bld->type == BuildingType::TOWN_CENTER) {
                 if (hud_action_btn1_) {
-                    hud_action_btn1_->label = "Aldeao (50C)";
+                    hud_action_btn1_->label = "Aldeano (50 alimento)";
                     hud_action_btn1_->normal_color = 0xDD2A1C0E;
                     hud_action_btn1_->onClick = [this, sel]() {
                         if (gameplay_world_) {
@@ -285,7 +285,7 @@ void Engine::update_in_game_hud(float dt) {
                 if (hud_action_btn4_) { hud_action_btn4_->label = ""; hud_action_btn4_->normal_color = 0x00000000; }
             } else if (bld->type == BuildingType::BARRACKS) {
                 if (hud_action_btn1_) {
-                    hud_action_btn1_->label = "Hoplite (60C 35O)";
+                    hud_action_btn1_->label = "Hoplita (60 alimento, 35 oro)";
                     hud_action_btn1_->normal_color = 0xDD2A1C0E;
                     hud_action_btn1_->onClick = [this, sel]() {
                         if (gameplay_world_) {
@@ -294,7 +294,7 @@ void Engine::update_in_game_hud(float dt) {
                     };
                 }
                 if (hud_action_btn2_) {
-                    hud_action_btn2_->label = "Toxotes (55M 35O)";
+                    hud_action_btn2_->label = "Toxote (55 madera, 35 oro)";
                     hud_action_btn2_->normal_color = 0xDD2A1C0E;
                     hud_action_btn2_->onClick = [this, sel]() {
                         if (gameplay_world_) {
@@ -324,7 +324,7 @@ void Engine::update_in_game_hud(float dt) {
             const auto* unit = gameplay_world_->get_unit(sel);
             const auto* bld  = gameplay_world_->get_building(sel);
             if (unit && unit->team == Team::FRIENDLY && unit->worker) {
-                tip = "Casa: 100 de madera (+10 población) | Cuartel: 100M 50O | Detener: cancela la orden";
+                tip = "Casa: 100 de madera (+10 población) | Cuartel: 100 madera y 50 oro | Detener: cancela la orden";
             } else if (bld && bld->team == Team::FRIENDLY && bld->complete) {
                 if (bld->type == BuildingType::TOWN_CENTER) {
                     tip = "Aldeano: 50 de alimento (+1 población)";
@@ -341,7 +341,7 @@ void Engine::update_in_game_hud(float dt) {
         // Skip Button
         if (hud_skip_btn_) {
             if (mission_mgr_->is_cinematic_active()) {
-                hud_skip_btn_->label = "PULAR (SKIP)";
+                hud_skip_btn_->label = "SALTAR";
                 hud_skip_btn_->normal_color = 0xBB2A4010;
                 hud_skip_btn_->pressed_color = 0xEE406018;
                 hud_skip_btn_->onClick = [this]() {
@@ -381,7 +381,7 @@ void Engine::update_in_game_hud(float dt) {
                 }
             }
             if (obj_text.empty() && !objs.empty()) {
-                obj_text = "Objetivos Cumpridos!";
+                obj_text = "¡Objetivos cumplidos!";
             }
             hud_obj_title_->text = obj_text;
         }
@@ -389,11 +389,11 @@ void Engine::update_in_game_hud(float dt) {
         // Reinforcement Countdown
         if (hud_reinforce_label_) {
             if (mission_mgr_->stage() == MissionStage::REINFORCEMENTS_ARRIVED) {
-                hud_reinforce_label_->text = "Reforcos: CHEGARAM!";
+                hud_reinforce_label_->text = "¡REFUERZOS: HAN LLEGADO!";
                 hud_reinforce_label_->color = 0xFF76FF03;
             } else {
                 int leagues = mission_mgr_->army_leagues_away();
-                hud_reinforce_label_->text = "Exercito: " + std::to_string(leagues) + " leguas";
+                hud_reinforce_label_->text = "Ejército: " + std::to_string(leagues) + " leguas";
                 hud_reinforce_label_->color = 0xFF88DDFF;
             }
         }
@@ -401,7 +401,7 @@ void Engine::update_in_game_hud(float dt) {
         // Victory / Defeat Notice
         if (mission_mgr_->result() == MissionResult::VICTORY) {
             if (hud_sel_title_) {
-                hud_sel_title_->text = "VITORIA! ATLANTIDA DEFENDIDA COM SUCESSO!";
+                hud_sel_title_->text = "¡VICTORIA! ¡LA ATLÁNTIDA HA SIDO DEFENDIDA!";
                 hud_sel_title_->color = 0xFF76FF03;
             }
         } else if (mission_mgr_->result() == MissionResult::DEFEAT) {
