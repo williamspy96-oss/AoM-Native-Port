@@ -1929,13 +1929,13 @@ public:
             if (cp == 0xC7) return 'C';
             if (cp >= 0xC8 && cp <= 0xCB) return 'E';
             if (cp >= 0xCC && cp <= 0xCF) return 'I';
-            if (cp == 0xD1) return 'N'; // Ñ
+            if (cp == 0xD1) return '}'; // Ñ: marcador para dibujar N con tilde
             if (cp >= 0xD2 && cp <= 0xD6) return 'O';
             if (cp >= 0xD9 && cp <= 0xDC) return 'U';
             if (cp >= 0xE0 && cp <= 0xE5) return 'a';
             if (cp == 0xE7) return 'c';
             if (cp >= 0xE8 && cp <= 0xEB) return 'e';
-            if (cp == 0xF1) return 'n'; // ñ
+            if (cp == 0xF1) return '{'; // ñ: marcador para dibujar n con tilde
             if (cp >= 0xF2 && cp <= 0xF6) return 'o';
             if (cp >= 0xF9 && cp <= 0xFC) return 'u';
             return '?';
@@ -1984,6 +1984,9 @@ public:
                 cur_y += line_h;
                 continue;
             }
+            const bool tilde_n = (c == '{' || c == '}');
+            if (c == '{') c = 'n';
+            else if (c == '}') c = 'N';
             unsigned char uc = static_cast<unsigned char>(c);
             if (uc >= 32 && uc <= 126) {
                 float dummy_x = 0.0f;
@@ -2000,8 +2003,21 @@ public:
                 scaled_q.s1 = q.s1;
                 scaled_q.t0 = q.t0;
                 scaled_q.t1 = q.t1;
-
                 draw_ui_glyph(scaled_q, color);
+
+                if (tilde_n) {
+                    float tilde_x = 0.0f;
+                    float tilde_y = 0.0f;
+                    stbtt_aligned_quad tq;
+                    stbtt_GetBakedQuad(baked_chars_, 512, 512, static_cast<unsigned int>('~' - 32),
+                                       &tilde_x, &tilde_y, &tq, 1);
+                    const float center = cur_x + dummy_x * font_scale * 0.48f;
+                    tq.x0 = center + tq.x0 * font_scale * 0.55f;
+                    tq.x1 = center + tq.x1 * font_scale * 0.55f;
+                    tq.y0 = cur_y - target_size * 0.13f + tq.y0 * font_scale * 0.55f;
+                    tq.y1 = cur_y - target_size * 0.13f + tq.y1 * font_scale * 0.55f;
+                    draw_ui_glyph(tq, color);
+                }
                 cur_x += dummy_x * font_scale;
             }
         }
@@ -2028,6 +2044,8 @@ public:
                 width = 0.0f;
                 continue;
             }
+            if (c == '{') c = 'n';
+            else if (c == '}') c = 'N';
             unsigned char uc = static_cast<unsigned char>(c);
             if (uc >= 32 && uc <= 126) {
                 float dummy_x = 0.0f;
