@@ -2010,13 +2010,13 @@ void Engine::create_main_menu_fallback() {
     };
 
     const TitansBtn btns[] = {
-        { 325.0f, "MENU_LEARN_TO_PLAY", "LEARN TO PLAY", [this]() { start_game(); }    },
-        { 365.0f, "MENU_CAMPAÑA", "CAMPAÑA", [this]() { create_campaign_menu(); } },
-        { 405.0f, "MENU_SINGLE_PLAYER", "SINGLE PLAYER", [this]() { create_single_player_setup_menu(); } },
-        { 445.0f, "MENU_MULTIPLAYER", "MULTIPLAYER", [this]() { open_multiplayer(); } },
-        { 485.0f, "MENU_OPTIONS", "OPTIONS", [this]() { open_options(); } },
-        { 525.0f, "MENU_MORE", "MORE", [this]() { open_credits(); } },
-        { 573.0f, "MENU_EXIT", "EXIT", [this]() { quit_app(); }     },
+        { 325.0f, "MENU_LEARN_TO_PLAY", "APRENDER A JUGAR", [this]() { start_game(); }    },
+        { 365.0f, "MENU_CAMPAIGN", "CAMPAÑA", [this]() { create_campaign_menu(); } },
+        { 405.0f, "MENU_SINGLE_PLAYER", "UN JUGADOR", [this]() { create_single_player_setup_menu(); } },
+        { 445.0f, "MENU_MULTIPLAYER", "MULTIJUGADOR", [this]() { open_multiplayer(); } },
+        { 485.0f, "MENU_OPTIONS", "OPCIONES", [this]() { open_options(); } },
+        { 525.0f, "MENU_MORE", "MÁS", [this]() { open_credits(); } },
+        { 573.0f, "MENU_EXIT", "SALIR", [this]() { quit_app(); }     },
     };
 
     size_t btns_created = 0;
