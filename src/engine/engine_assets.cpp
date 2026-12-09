@@ -1252,7 +1252,7 @@ void Engine::load_ui_strings() {
         {"19836", "Mapa aleatorio"},
         {"18441", "Cargar escenario"},
         {"19838", "Partidas guardadas"},
-        {"22073", "Online"},
+        {"22073", "En línea"},
         {"22074", "Red local / IP directo"},
         {"19839", "Editor"},
         {"19789", "Historia"},
@@ -1363,10 +1363,10 @@ void Engine::load_ui_strings() {
         {"23708", "Monte Olimpo"},
         {"23709", "Traición en Sikyos"},
         {"23710", "Cerbero"},
-        {"23711", "Fúria"},
+        {"23711", "Furia"},
         {"23712", "Hacer las paces"},
         {"23713", "Atlántida traicionada"},
-        {"23714", "Guerra dos Titáns"},
+        {"23714", "Guerra de los Titanes"},
 
         // Nomes das campanhas (cpn name + fallback literal)
         {"20623", "La caída del Tridente"},
@@ -1377,7 +1377,7 @@ void Engine::load_ui_strings() {
         {"HUD_WOOD", "Madera"},
         {"HUD_GOLD", "Oro"},
         {"HUD_FAVOR", "Favor divino"},
-        {"HUD_POP", "Pop"},
+        {"HUD_POP", "Población"},
         {"HUD_SELECT_UNIT", "Toca una unidad para seleccionarla"},
         {"HUD_NONE_SELECTED", "Ninguna unidad seleccionada"},
         {"HUD_SELECTED_COUNT", "seleccionadas"},
@@ -1386,9 +1386,9 @@ void Engine::load_ui_strings() {
 
         {"CMD_MOVER", "Mover"},
         {"CMD_ATACAR", "Atacar"},
-        {"CMD_COLETAR", "Coletar"},
+        {"CMD_COLETAR", "Recolectar"},
         {"CMD_CONSTRUIR", "Construir"},
-        {"CMD_TREINAR", "Treinar"},
+        {"CMD_TREINAR", "Entrenar"},
         {"CMD_CENTRO", "Centro"},
 
         {"VICTORY_TITLE", "VICTORIA"},
@@ -1396,7 +1396,7 @@ void Engine::load_ui_strings() {
         {"BTN_MAIN_MENU", "MENU PRINCIPAL"},
         {"BTN_PLAY_AGAIN", "JUGAR DE NUEVO"},
 
-        {"SAVE_LOAD_TITLE", "CARREGAR JOGO"},
+        {"SAVE_LOAD_TITLE", "CARGAR PARTIDA"},
         {"SAVE_GAME", "Guardar partida"},
         {"LOAD_GAME", "Cargar partida"},
 
