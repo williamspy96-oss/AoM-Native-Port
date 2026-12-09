@@ -37,7 +37,7 @@ void Engine::create_in_game_hud() {
 
     // ── 2. Bottom RTS Selection & Action Panel (y = vh - 96) ──────────
     const float panel_y = vh - 96.0f;
-    hud_sel_title_ = ui_->add_label("Toque em uma unidade para selecionar", {160.0f, panel_y + 8.0f}, 17.0f, 0xFFFFD000);
+    hud_sel_title_ = ui_->add_label("Toca una unidad para seleccionarla", {160.0f, panel_y + 8.0f}, 17.0f, 0xFFFFD000);
     hud_sel_hp_    = ui_->add_label("", {160.0f, panel_y + 32.0f}, 15.0f, 0xFFFFFFFF);
     hud_sel_info_  = ui_->add_label("", {160.0f, panel_y + 54.0f}, 14.0f, 0xFF88DDFF);
 
@@ -78,15 +78,15 @@ void Engine::update_in_game_hud(float dt) {
 
     char buf[64];
     if (hud_food_label_) {
-        std::snprintf(buf, sizeof(buf), "Comida: %d", res.food);
+        std::snprintf(buf, sizeof(buf), "Alimento: %d", res.food);
         hud_food_label_->text = buf;
     }
     if (hud_wood_label_) {
-        std::snprintf(buf, sizeof(buf), "Madeira: %d", res.wood);
+        std::snprintf(buf, sizeof(buf), "Madera: %d", res.wood);
         hud_wood_label_->text = buf;
     }
     if (hud_gold_label_) {
-        std::snprintf(buf, sizeof(buf), "Ouro: %d", res.gold);
+        std::snprintf(buf, sizeof(buf), "Oro: %d", res.gold);
         hud_gold_label_->text = buf;
     }
     if (hud_favor_label_) {
@@ -111,9 +111,9 @@ void Engine::update_in_game_hud(float dt) {
     };
 
     if (sel == INVALID_ENTITY) {
-        if (hud_sel_title_) hud_sel_title_->text = "Nenhuma unidade selecionada";
+        if (hud_sel_title_) hud_sel_title_->text = "Ninguna unidad seleccionada";
         if (hud_sel_hp_) hud_sel_hp_->text = "";
-        if (hud_sel_info_) hud_sel_info_->text = (placement_mode_ != PlacementMode::NONE) ? "Toque no terreno para construir!" : "";
+        if (hud_sel_info_) hud_sel_info_->text = (placement_mode_ != PlacementMode::NONE) ? "¡Toca el terreno para construir!" : "";
         hide_action_buttons();
         last_selected_entity_ = INVALID_ENTITY;
         return;
@@ -148,13 +148,13 @@ void Engine::update_in_game_hud(float dt) {
         if (hud_sel_info_) {
             if (unit->worker) {
                 if (unit->returning_cargo) {
-                    const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Comida" :
+                    const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Alimento" :
                                         (unit->carried_resource_type == ResourceType::WOOD) ? "Madeira" :
                                         (unit->carried_resource_type == ResourceType::GOLD) ? "Ouro" : "Favor";
                     std::snprintf(buf, sizeof(buf), "Depositando: %d/10 %s no Centro", unit->carried_resource_amount, rname);
                     hud_sel_info_->text = buf;
                 } else if (unit->carried_resource_amount > 0) {
-                    const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Comida" :
+                    const char* rname = (unit->carried_resource_type == ResourceType::FOOD) ? "Alimento" :
                                         (unit->carried_resource_type == ResourceType::WOOD) ? "Madeira" :
                                         (unit->carried_resource_type == ResourceType::GOLD) ? "Ouro" : "Favor";
                     std::snprintf(buf, sizeof(buf), "Carga: %d/10 %s", unit->carried_resource_amount, rname);
@@ -311,7 +311,7 @@ void Engine::update_in_game_hud(float dt) {
             hide_action_buttons();
         }
     } else {
-        if (hud_sel_title_) hud_sel_title_->text = "Nenhuma unidade selecionada";
+        if (hud_sel_title_) hud_sel_title_->text = "Ninguna unidad seleccionada";
         if (hud_sel_hp_) hud_sel_hp_->text = "";
         if (hud_sel_info_) hud_sel_info_->text = "";
         hide_action_buttons();
@@ -324,10 +324,10 @@ void Engine::update_in_game_hud(float dt) {
             const auto* unit = gameplay_world_->get_unit(sel);
             const auto* bld  = gameplay_world_->get_building(sel);
             if (unit && unit->team == Team::FRIENDLY && unit->worker) {
-                tip = "Casa: 100 Madeira (+10 Pop)  |  Quartel: 100M 50O  |  Parar: cancela ordem";
+                tip = "Casa: 100 de madera (+10 población) | Cuartel: 100M 50O | Detener: cancela la orden";
             } else if (bld && bld->team == Team::FRIENDLY && bld->complete) {
                 if (bld->type == BuildingType::TOWN_CENTER) {
-                    tip = "Aldeano: 50 Comida  (+1 Populacao)";
+                    tip = "Aldeano: 50 de alimento (+1 población)";
                 } else if (bld->type == BuildingType::BARRACKS) {
                     tip = "Hoplite: 60C 35O  |  Toxotes: 55M 35O";
                 }
@@ -406,7 +406,7 @@ void Engine::update_in_game_hud(float dt) {
             }
         } else if (mission_mgr_->result() == MissionResult::DEFEAT) {
             if (hud_sel_title_) {
-                hud_sel_title_->text = "DERROTA! ARKANTOS TOMBOU EM BATALHA!";
+                hud_sel_title_->text = "¡DERROTA! ¡ARKANTOS HA CAÍDO EN BATALLA!";
                 hud_sel_title_->color = 0xFFFF3333;
             }
         }
