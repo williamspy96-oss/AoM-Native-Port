@@ -125,18 +125,18 @@ std::string CampaignSelectSystem::get_briefing_for_scenario(const std::string& f
     for (char& c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
 
     if (lower.find("aomsp01") != std::string::npos || lower.find("omens") != std::string::npos) {
-        return "Defenda as praias e a cidadela de Atlantida contra o ataque repentino dos piratas sob o comando de Kamos.";
+        return "Defiende las playas y la ciudadela de la Atlántida del ataque sorpresa de los piratas al mando de Kamos.";
     }
     if (lower.find("aomsp02") != std::string::npos) {
-        return "Persiga os invasores sobreviventes para proteger o porto e recuperar as reliquias sagradas de Poseidon.";
+        return "Persigue a los invasores supervivientes para proteger el puerto y recuperar las reliquias sagradas de Poseidón.";
     }
     if (lower.find("aomsp03") != std::string::npos) {
-        return "Desembarque na ilha dos piratas e destrua o acampamento fortificado para restaurar a ordem nos mares.";
+        return "Desembarca en la isla de los piratas y destruye el campamento fortificado para restablecer el orden en los mares.";
     }
     if (lower.find("aomsp04") != std::string::npos) {
-        return "Reuna a frota atlante e navegue pelo Mar Egeu rumo a Troia para responder ao chamado de Agamemnon.";
+        return "Reúne la flota atlante y navega por el mar Egeo hacia Troya para responder al llamado de Agamenón.";
     }
-    return "Comande suas tropas com sabedoria, desenvolva a economia e alcance os objetivos estrategicos do cenario.";
+    return "Dirige tus tropas con sabiduría, desarrolla la economía y alcanza los objetivos estratégicos del escenario.";
 }
 
 void CampaignSelectSystem::rebuild_ui() {
@@ -172,7 +172,7 @@ void CampaignSelectSystem::rebuild_ui() {
     ui_->add_background_quad({margin_x, content_y}, {col_left_w, 2.0f * sy}, INVALID_TEXTURE, 0xFF886622);
     ui_->add_background_quad({margin_x, content_y + content_h - 2.0f * sy}, {col_left_w, 2.0f * sy}, INVALID_TEXTURE, 0xFF886622);
 
-    ui_->add_label("SELECAO DE CENARIOS", {margin_x + 14.0f * sx, content_y + 12.0f * sy}, 16.0f * sy, 0xFFFFD000);
+    ui_->add_label("SELECCIÓN DE ESCENARIOS", {margin_x + 14.0f * sx, content_y + 12.0f * sy}, 16.0f * sy, 0xFFFFD000);
 
     // Paginação
     constexpr size_t kItemsPerPage = 7;
@@ -263,7 +263,7 @@ void CampaignSelectSystem::rebuild_ui() {
     ui_->add_label(page_str, {btn_x + (btn_w - 70.0f * sx) * 0.5f, nav_y + 8.0f * sy}, 13.0f * sy, 0xFFCCCCCC);
 
     if (current_page_ + 1 < total_pages) {
-        ui_->add_button({btn_x + btn_w - nav_btn_w, nav_y}, {nav_btn_w, nav_btn_h}, "Proximo >",
+        ui_->add_button({btn_x + btn_w - nav_btn_w, nav_y}, {nav_btn_w, nav_btn_h}, "Siguiente >",
                         [self]() { self->change_page(1); }, 0xFF223040, 0xFF3A4E66);
     }
 
@@ -277,7 +277,7 @@ void CampaignSelectSystem::rebuild_ui() {
         const auto* scn = sel_entry.scenario;
 
         std::string title = scn->display_name.empty() ? scn->filename : scn->display_name;
-        std::string scn_num_title = "CENARIO " + std::to_string(selected_index_ + 1) + ": " + title;
+        std::string scn_num_title = "ESCENARIO " + std::to_string(selected_index_ + 1) + ": " + title;
         ui_->add_label(scn_num_title, {col_right_x + 18.0f * sx, content_y + 14.0f * sy}, 19.0f * sy, 0xFFFFD000);
 
         std::string subtitle = sel_entry.expansion ? "Expansión Los Titanes • " : "Campaña: La caída del Tridente • ";
@@ -305,7 +305,7 @@ void CampaignSelectSystem::rebuild_ui() {
 
         // Sinopse
         const float brief_y = map_y + map_h + 12.0f * sy;
-        ui_->add_label("OBJETIVO & SINOPSE:", {col_right_x + 18.0f * sx, brief_y}, 14.0f * sy, 0xFFFFD000);
+        ui_->add_label("OBJETIVO Y SINOPSIS:", {col_right_x + 18.0f * sx, brief_y}, 14.0f * sy, 0xFFFFD000);
 
         std::string briefing = get_briefing_for_scenario(scn->filename, title);
         ui_->add_label(briefing, {col_right_x + 18.0f * sx, brief_y + 20.0f * sy}, 13.0f * sy, 0xFFDDDDDD);
@@ -314,7 +314,7 @@ void CampaignSelectSystem::rebuild_ui() {
         const float diff_y = brief_y + 54.0f * sy;
         ui_->add_label("DIFICULTAD:", {col_right_x + 18.0f * sx, diff_y}, 13.0f * sy, 0xFFFFD000);
 
-        static const char* kDiffNames[] = {"Easy", "Moderate", "Hard", "Titan"};
+        static const char* kDiffNames[] = {"Fácil", "Moderada", "Difícil", "Titán"};
         const float diff_btn_w = (col_right_w - 36.0f * sx - 3.0f * 6.0f * sx) / 4.0f;
         const float diff_btn_h = 28.0f * sy;
         for (int d = 0; d < 4; ++d) {
