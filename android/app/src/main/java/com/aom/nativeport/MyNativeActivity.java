@@ -492,7 +492,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
 
         Button skipButton = new Button(this);
 
-        skipButton.setText("Pular vídeo");
+        skipButton.setText("Omitir vídeo");
 
         FrameLayout.LayoutParams skipLayout = new FrameLayout.LayoutParams(
 
@@ -795,7 +795,7 @@ public class MyNativeActivity extends android.app.NativeActivity {
                             .postDelayed(this::recreate, 800);
                 } else {
                     android.widget.Toast.makeText(this,
-                            "Pasta inválida. Selecione a pasta que contém "
+                            "Carpeta no válida. Selecciona la carpeta que contiene "
                                     + "data/data.bar e textures/textures.bar.",
                             android.widget.Toast.LENGTH_LONG).show();
                 }
