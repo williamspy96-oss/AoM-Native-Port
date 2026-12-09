@@ -217,6 +217,12 @@ adb logcat -d | grep -E "AoM|\[TEX\]|\[GADGET\]|\[DIAG\]|\[FONT\]|\[DDT\]|\[AUDI
 
 ---
 
+## 🇪🇸 Interfaz en español y tema visual
+
+La interfaz Android utiliza español como idioma predeterminado. Los menús, opciones, campañas, dificultades y textos principales están localizados. El tema visual usa paneles oscuros tipo piedra, bordes y acentos dorados, inspirado en la presentación clásica de estrategia mitológica.
+
+Al importar los archivos originales de una copia legítima del juego, el motor puede cargar sus propios diseños XMB y texturas BAR/DDT. Este repositorio no redistribuye recursos comerciales de Age of Mythology.
+
 ## ⚖️ Aviso Legal e Licenças
 
 - *Age of Mythology*, *The Titans* e suas marcas, artes, modelos, músicas e dados são propriedades intelectuais registradas da **Microsoft Corporation** e **World's Edge**.
